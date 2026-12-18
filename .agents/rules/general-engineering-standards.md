@@ -14,4 +14,4 @@ This workspace enforces elite software engineering standards for all programming
 5. **Observability:** Structured JSON logs with correlation IDs for all network and inter-service calls.
 6. **Testing:** Include automated unit or integration tests for all newly implemented logic.
 
-For complete rules and the 14-Section Feature Delivery Contract, refer to `GENERAL_CODING_OS.md`.
+For complete rules and the 14-Section Feature Delivery Contract, refer to `docs/prompts/GENERAL_CODING_OS.md`.

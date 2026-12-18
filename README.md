@@ -14,7 +14,7 @@
 
 This repository is a **unified powerhouse** containing both:
 1. **The Live Working Application Code:** A full-featured, 9-module React 19 + Three.js + Vite fitness application.
-2. **The Autonomous Agent Harness:** Native Google Antigravity skills, Cursor rules, and a single-file universal master engineering prompt (`GENERAL_CODING_OS.md`) for general software development.
+2. **The Autonomous Agent Harness:** Native Google Antigravity skills, Cursor rules, and a single-file universal master engineering prompt (`docs/prompts/GENERAL_CODING_OS.md`) for general software development.
 
 ---
 
@@ -39,7 +39,7 @@ flowchart TD
         Antigravity["Google Antigravity Custom Skills"]
         Cursor["Cursor System Rules (.cursorrules)"]
         OSPrompt["Autonomous Engineering Master Prompt
-(GENERAL_CODING_OS.md)"]
+(docs/prompts/GENERAL_CODING_OS.md)"]
     end
 
     Client --> Core
@@ -131,7 +131,7 @@ pnpm --filter @caffeine/template-frontend run build
 
 This repository doubles as an advanced agentic development environment:
 
-### 1. Single Drop-in Master Prompt: [`GENERAL_CODING_OS.md`](./GENERAL_CODING_OS.md)
+### 1. Single Drop-in Master Prompt: [`docs/prompts/GENERAL_CODING_OS.md`](./docs/prompts/GENERAL_CODING_OS.md)
 A universal, domain-agnostic software engineering operating system. Copy-paste this single document into **Claude Sonnet, ChatGPT, Gemini Pro, or Cursor** for any coding task across any stack. It enforces:
 * **Role Orchestration:** Principal Architect, Backend Lead, Frontend Lead, SRE, Security, QA.
 * **Universal Quality Gate:** Zero placeholder code, strict typing, observability, defensive errors.
@@ -174,8 +174,11 @@ fitness-platform-architecture/
 │       └── general-coding-os.mdc
 │
 ├── .cursorrules                           # Global Cursor Composer rules
-├── GENERAL_CODING_OS.md                   # 🌐 Single-File Universal Prompt OS
 ├── AGENTS.md / GEMINI.md                  # Project-level agent directives
+├── docs/
+│   └── prompts/                           # 🌐 Engineering Prompts & Universal Prompt OS
+│       ├── 00_MASTER_SYSTEM_PROMPT.md     # Master prompt & quality gate (00–13)
+│       └── GENERAL_CODING_OS.md           # Single-file universal prompt OS
 │
 ├── src/
 │   ├── frontend/                          # 🚀 React 19 + Three.js + Vite Application

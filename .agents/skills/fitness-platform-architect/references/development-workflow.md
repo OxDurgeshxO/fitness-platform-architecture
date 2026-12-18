@@ -11,8 +11,8 @@
 3. EXPLAIN    → Justify architectural choices before writing code
 4. IMPLEMENT  → Production-ready code (backend + frontend + tests)
 5. DOCUMENT   → Update README, API docs, architecture diagrams
-6. GATE       → Run quality checklist (see 00_MASTER_SYSTEM_PROMPT.md)
-7. PRESENT    → Output using 13_TASK_TEMPLATE.md format
+6. GATE       → Run quality checklist (see docs/prompts/00_MASTER_SYSTEM_PROMPT.md)
+7. PRESENT    → Output using docs/prompts/13_TASK_TEMPLATE.md format
 8. WAIT       → Do not proceed to next feature until approved
 ```
 
