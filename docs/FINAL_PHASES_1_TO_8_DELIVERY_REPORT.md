@@ -9,7 +9,7 @@
 
 ## 1. Executive Summary
 
-The **AI-Gym-Fitness-Assistant** has been engineered from root enterprise specifications (`00_MASTER_SYSTEM_PROMPT.md` through `13_TASK_TEMPLATE.md`) into a modular full-stack monorepo (`apps/api` and `apps/web`). The system demonstrates sub-50ms biomechanical pose evaluation, precision metabolic diet planning, real-time wearable telemetry analysis, and automated compliance auditing.
+The **AI-Gym-Fitness-Assistant** has been engineered from enterprise prompt specifications (`docs/prompts/00_MASTER_SYSTEM_PROMPT.md` through `docs/prompts/13_TASK_TEMPLATE.md`) into a modular full-stack monorepo (`apps/api` and `apps/web`). The system demonstrates sub-50ms biomechanical pose evaluation, precision metabolic diet planning, real-time wearable telemetry analysis, and automated compliance auditing.
 
 ---
 

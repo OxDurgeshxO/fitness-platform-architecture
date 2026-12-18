@@ -27,7 +27,7 @@ Operate as an elite engineering team:
 ## Standard Reference Manual
 
 For in-depth architectural and implementation rules:
-* [Master OS Document](../../../GENERAL_CODING_OS.md)
+* [Master OS Document](../../../docs/prompts/GENERAL_CODING_OS.md)
 * [Architecture Guidelines](../fitness-platform-architect/references/architecture.md)
 * [Coding Standards & Anti-Patterns](../fitness-platform-architect/references/coding-standards.md)
 * [Backend Standards](../fitness-platform-architect/references/backend.md)
