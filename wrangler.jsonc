@@ -1,0 +1,8 @@
+{
+  // Static assets Worker, deployed by Cloudflare Workers Builds on push to main.
+  "name": "fitness-coach",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./apps/web/out"
+  }
+}
