@@ -6,6 +6,8 @@
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.8-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
+> 🔗 **Live demo:** [fitness-coach.durgeshdsinha.workers.dev](https://fitness-coach.durgeshdsinha.workers.dev/) (the `apps/web` front end as a static site on Cloudflare Workers; the FastAPI backend is not hosted, so the coach, leaderboard and progress panels show built-in demo data)
+
 > **Production-Grade Full-Stack AI Gym & Fitness Application** paired with an **Autonomous AI Agent Operating System** for **Google Antigravity IDE** and **Cursor IDE**.
 
 ---
