@@ -1,5 +1,5 @@
 # Multi-stage Dockerfile for AI Gym FastAPI backend
-FROM python:3.11-slim as builder
+FROM python:3.15-slim as builder
 
 WORKDIR /app
 
@@ -12,7 +12,7 @@ COPY requirements.txt .
 RUN pip install --no-cache-dir --user -r requirements.txt
 
 # Final runtime image
-FROM python:3.11-slim as runner
+FROM python:3.15-slim as runner
 
 WORKDIR /app
 
