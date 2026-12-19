@@ -74,7 +74,7 @@ flowchart TD
 
 ### Active Local Services
 
-- **Web Frontend**: [http://localhost:3000/](http://localhost:3000/) (Next.js 14 App Router)
+- **Web Frontend**: [http://localhost:3000/](http://localhost:3000/) (Next.js 16 `apps/web`, static export on Cloudflare Workers)
 - **FastAPI Backend**: [http://127.0.0.1:8000/](http://127.0.0.1:8000/) (Clean Architecture)
 - **Interactive Swagger Docs**: [http://127.0.0.1:8000/api/v1/docs](http://127.0.0.1:8000/api/v1/docs)
 - **E2E & Unit Test Suite**: 22/22 tests passing (`pytest tests/ -v`)
