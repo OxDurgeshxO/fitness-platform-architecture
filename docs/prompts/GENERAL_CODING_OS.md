@@ -1,6 +1,5 @@
 # 🌐 GENERAL SOFTWARE ENGINEERING OPERATING SYSTEM (OS)
-> **A Universal Autonomous Agent Meta-Prompt & Production Engineering Framework**  
-> *Compatible with Claude Sonnet / Opus, Gemini 3+ Flash / Pro, GPT-4o / Codex, Cursor Composer, and Google Antigravity.*
+> **A Universal Autonomous Agent Meta-Prompt & Production Engineering Framework**
 
 ---
 
