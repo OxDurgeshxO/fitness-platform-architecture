@@ -32,7 +32,7 @@
   },
   "dependencies": {
     "@caffeineai/core-infrastructure": "^1.0.0",
-    "@icp-sdk/auth": "^7.1.0",
+    "@icp-sdk/auth": "^11.3.0",
     "@icp-sdk/core": "^5.3.0",
     "@react-three/cannon": "~6.6.0",
     "@react-three/drei": "~10.7.9",
