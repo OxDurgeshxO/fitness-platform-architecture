@@ -1,5 +1,6 @@
 from typing import List
 
+from pydantic import model_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
@@ -32,6 +33,13 @@ class Settings(BaseSettings):
         "http://localhost:5173",
         "http://localhost:4173",
     ]
+
+    @model_validator(mode="after")
+    def _no_default_secret_in_production(self) -> "Settings":
+        default = type(self).model_fields["SECRET_KEY"].default
+        if self.ENVIRONMENT == "production" and self.SECRET_KEY == default:
+            raise ValueError("Set SECRET_KEY before running in production")
+        return self
 
     @property
     def async_database_url(self) -> str:

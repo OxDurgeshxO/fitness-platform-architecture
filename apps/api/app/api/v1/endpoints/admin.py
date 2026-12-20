@@ -1,12 +1,15 @@
 from datetime import datetime, timezone
 from typing import List
 
-from fastapi import APIRouter
+from fastapi import APIRouter, Depends
 
+from app.api.v1.dependencies import get_current_admin
 from app.core.config import settings
 from app.schemas.admin import AdminOverviewResponse, ServiceHealth, SystemMetrics
 
-router = APIRouter(prefix="/admin", tags=["Platform & Admin"])
+router = APIRouter(
+    prefix="/admin", tags=["Platform & Admin"], dependencies=[Depends(get_current_admin)]
+)
 
 
 @router.get("/overview", response_model=AdminOverviewResponse)
