@@ -49,15 +49,17 @@ flowchart TD
 
 ## 🚀 Development Phases
 
+Each phase has a first version in the code, but not all of it is finished. Pose detection is not connected in the web app (its rep counter uses sample values), wearable data is simulated, and the API is not hosted.
+
 ```text
-[x] Phase 1: Foundation          → Auth · Users · DB · API Gateway · CI/CD (Completed)
-[x] Phase 2: Core Fitness        → Workout Planner · Exercise Library · Analytics (Completed)
-[x] Phase 3: AI Vision           → Pose Detection · Rep Counter · Form Correction (Completed)
-[x] Phase 4: Nutrition           → AI Nutritionist · Meal Generator · Calorie Tracking (Completed)
-[x] Phase 5: Intelligence        → AI Chat Coach · Voice Assistant · Recommendations (Completed)
-[x] Phase 6: Platform            → Admin · Security Headers · Audit Middleware (Completed)
-[x] Phase 7: Growth              → Gamification · Achievements · Leaderboards (Completed)
-[x] Phase 8: Ecosystem           → Wearables · IoT · Biometrics · Export (Completed)
+[x] Phase 1: Foundation          → Auth · Users · DB · API Gateway · CI/CD
+[x] Phase 2: Core Fitness        → Workout Planner · Exercise Library · Analytics
+[x] Phase 3: AI Vision           → Pose Detection · Rep Counter · Form Correction
+[x] Phase 4: Nutrition           → AI Nutritionist · Meal Generator · Calorie Tracking
+[x] Phase 5: Intelligence        → AI Chat Coach · Voice Assistant · Recommendations
+[x] Phase 6: Platform            → Admin · Security Headers · Audit Middleware
+[x] Phase 7: Growth              → Gamification · Achievements · Leaderboards
+[x] Phase 8: Ecosystem           → Wearables · IoT · Biometrics · Export
 ```
 
 ### Active Local Services
