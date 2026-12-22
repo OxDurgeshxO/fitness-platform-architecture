@@ -111,13 +111,13 @@ export function LeaderboardWidget() {
               >
                 <div className="flex items-center gap-3">
                   <span className={`w-6 text-center font-bold font-mono ${
-                    entry.rank === 1 ? "text-amber-400 text-sm font-black" : entry.rank === 2 ? "text-slate-300 font-black" : entry.rank === 3 ? "text-amber-600 font-black" : "text-slate-500"
+                    entry.rank === 1 ? "text-amber-400 text-sm font-black" : entry.rank === 2 ? "text-slate-300 font-black" : entry.rank === 3 ? "text-amber-600 font-black" : "text-slate-400"
                   }`}>
                     {entry.rank === 1 ? "🥇" : entry.rank === 2 ? "🥈" : entry.rank === 3 ? "🥉" : `#${entry.rank}`}
                   </span>
                   <div>
                     <span className="font-bold text-white text-sm">{entry.athlete_name}</span>
-                    <span className="text-[11px] text-slate-500 block font-mono">
+                    <span className="text-[11px] text-slate-400 block font-mono">
                       Lvl {entry.level} · {entry.tier_title}
                     </span>
                   </div>
@@ -163,7 +163,7 @@ export function LeaderboardWidget() {
                   <span className={`inline-block mt-2 text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded-full ${
                     badge.is_unlocked
                       ? "bg-emerald-500/10 text-emerald-400 border border-emerald-500/20"
-                      : "bg-slate-800 text-slate-500"
+                      : "bg-slate-800 text-slate-400"
                   }`}>
                     {badge.is_unlocked ? "Unlocked" : "Locked"}
                   </span>

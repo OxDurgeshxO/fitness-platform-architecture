@@ -1,11 +1,12 @@
 import { describe, it, before } from "node:test";
 import assert from "node:assert/strict";
-import { calculateNutritionPlan, nutritionInputError, queryCoach } from "../apps/web/src/lib/api";
+import { analyzeHeartRate, calculateNutritionPlan, nutritionInputError, queryCoach } from "../apps/web/src/lib/api";
 
 const person = { weight_kg: 75, height_cm: 178, age: 25, gender: "male", activity_level: "moderate" };
 
 // The live site has no API, so test what visitors get when every request fails.
 before(() => {
+  process.env.NEXT_PUBLIC_API_URL = "http://api.test";
   globalThis.fetch = async () => {
     throw new Error("offline");
   };
@@ -31,6 +32,12 @@ describe("Web nutrition planner without an API", () => {
     assert.ok(plan.daily_macros.carbs_grams > 0);
   });
 
+  it("suggests meals that add up to the daily target", async () => {
+    const plan = await calculateNutritionPlan({ ...person, goal: "fat_loss" });
+    const total = plan.meals.flatMap((m) => m.recommended_items).reduce((sum, i) => sum + i.calories, 0);
+    assert.ok(Math.abs(total - plan.target_calories) <= 2, `${total} vs ${plan.target_calories}`);
+  });
+
   it("rejects empty and out-of-range values", async () => {
     assert.equal(nutritionInputError({ ...person, goal: "fat_loss" }), null);
     for (const bad of [{ weight_kg: 0 }, { weight_kg: 300 }, { height_cm: 100 }, { age: 14 }, { age: NaN }]) {
@@ -38,6 +45,34 @@ describe("Web nutrition planner without an API", () => {
       assert.ok(nutritionInputError(req), JSON.stringify(bad));
       await assert.rejects(calculateNutritionPlan(req));
     }
+  });
+});
+
+describe("Web heart rate zones without an API", () => {
+  it("matches zone, share and range to the heart rate", async () => {
+    const at = (bpm: number) => analyzeHeartRate({ athlete_age: 26, resting_heart_rate: 54, current_heart_rate: bpm });
+    const easy = await at(100);
+    assert.match(easy.current_zone, /^Zone 1/);
+    assert.equal(easy.target_bpm_range, "Below 136 BPM");
+    const steady = await at(142);
+    assert.match(steady.current_zone, /^Zone 2/);
+    assert.equal(steady.heart_rate_reserve_pct, 65);
+    assert.match((await at(185)).current_zone, /^Zone 5/);
+  });
+
+  it("sends no request when no API is configured", async () => {
+    const { fetch: offline } = globalThis;
+    const url = process.env.NEXT_PUBLIC_API_URL;
+    let calls = 0;
+    globalThis.fetch = async () => {
+      calls++;
+      throw new Error("offline");
+    };
+    delete process.env.NEXT_PUBLIC_API_URL;
+    await analyzeHeartRate({ current_heart_rate: 100 });
+    process.env.NEXT_PUBLIC_API_URL = url;
+    globalThis.fetch = offline;
+    assert.equal(calls, 0);
   });
 });
 

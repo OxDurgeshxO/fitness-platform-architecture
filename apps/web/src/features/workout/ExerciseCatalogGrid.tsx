@@ -109,13 +109,19 @@ export function ExerciseCatalogGrid() {
               </div>
 
               <div className="mt-5 pt-3 border-t border-slate-800/60 flex items-center justify-between text-xs font-semibold">
-                <span className="text-slate-500 group-hover:text-slate-300 transition-colors flex items-center gap-1">
+                <span className="text-slate-400 group-hover:text-slate-300 transition-colors flex items-center gap-1">
                   <Activity className="w-3.5 h-3.5 text-emerald-400" />
                   {item.joint_tracking_landmarks.length} Landmark Vertices
                 </span>
-                <span className={`flex items-center gap-0.5 transition-transform group-hover:translate-x-1 ${isSelected ? "text-emerald-400" : "text-slate-400"}`}>
+                {/* The click bubbles to the card, which selects the exercise. */}
+                <button
+                  type="button"
+                  aria-pressed={isSelected}
+                  aria-label={`Track ${item.name}`}
+                  className={`flex items-center gap-0.5 transition-transform group-hover:translate-x-1 ${isSelected ? "text-emerald-400" : "text-slate-400"}`}
+                >
                   Track Exercise <ChevronRight className="w-3.5 h-3.5" />
-                </span>
+                </button>
               </div>
             </div>
           );

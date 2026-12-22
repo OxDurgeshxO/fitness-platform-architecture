@@ -121,20 +121,22 @@ export function PoseTracker() {
           </p>
         </div>
 
-        <div className="flex items-center gap-3">
+        <div className="flex flex-wrap items-center gap-3 shrink-0 max-w-full">
           <select
+            aria-label="Exercise"
             value={exercise}
             onChange={(e) => setExercise(e.target.value)}
-            className="bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-emerald-500 outline-none"
+            className="min-w-0 bg-slate-800 border border-slate-700 text-white text-sm rounded-xl px-3 py-2 font-medium focus:ring-2 focus:ring-emerald-500 outline-none"
           >
             <option value="squat">Squats (Hip-Knee Angle)</option>
             <option value="pushup">Pushups (Elbow-Shoulder Angle)</option>
-            <option value="curl">Bicep Curls (Arm Flexion)</option>
+            <option value="romanian_deadlift">Romanian Deadlifts (Hip Angle)</option>
+            <option value="bicep_curl">Bicep Curls (Arm Flexion)</option>
           </select>
 
           <button
             onClick={toggleStreaming}
-            className={`flex items-center gap-2 px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-md ${
+            className={`flex items-center gap-2 whitespace-nowrap px-4 py-2 rounded-xl text-sm font-semibold transition-all shadow-md ${
               isStreaming
                 ? "bg-rose-500/20 text-rose-400 border border-rose-500/30 hover:bg-rose-500/30"
                 : "bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold"
@@ -163,7 +165,7 @@ export function PoseTracker() {
                 <Camera className="w-8 h-8" />
               </div>
               <p className="text-slate-400 font-medium">Camera stream idle</p>
-              <p className="text-xs text-slate-500 mt-1 max-w-sm">
+              <p className="text-xs text-slate-400 mt-1 max-w-sm">
                 Click &quot;Start Camera&quot; to see your video, or add demo reps below.
               </p>
             </div>
@@ -228,7 +230,7 @@ export function PoseTracker() {
                 className={`flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl text-xs font-bold transition-all shadow-md ${
                   reps > 0
                     ? "bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-emerald-500/20"
-                    : "bg-slate-800 text-slate-500 cursor-not-allowed"
+                    : "bg-slate-800 text-slate-400 cursor-not-allowed"
                 }`}
               >
                 <BookmarkCheck className="w-3.5 h-3.5" />
@@ -238,6 +240,7 @@ export function PoseTracker() {
                 onClick={reset}
                 className="p-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-400 hover:text-white transition-colors"
                 title="Reset stats"
+                aria-label="Reset stats"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
               </button>

@@ -141,12 +141,16 @@ export interface QuickWorkoutLogResponse {
 
 type float = number;
 
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:8000";
+// Set NEXT_PUBLIC_API_URL to use the API. Without it the app shows sample data and sends no requests.
+const apiBaseUrl = () => process.env.NEXT_PUBLIC_API_URL;
 
 // Helper fetch wrapper with safe fallback
 async function apiFetch<T>(endpoint: string, options?: RequestInit, fallback?: () => T): Promise<T> {
+  const baseUrl = apiBaseUrl();
+  if (!baseUrl && fallback) return fallback();
+
   try {
-    const res = await fetch(`${API_BASE_URL}${endpoint}`, {
+    const res = await fetch(`${baseUrl}${endpoint}`, {
       ...options,
       headers: {
         "Content-Type": "application/json",
@@ -181,7 +185,7 @@ export async function queryCoach(request: { message: string }): Promise<CoachQue
   if (symptoms) return toCoachResponse(symptoms);
 
   return apiFetch<CoachQueryResponse>(
-    "/api/v1/coach/query",
+    "/api/v1/coach/chat",
     {
       method: "POST",
       body: JSON.stringify(request),
@@ -190,28 +194,45 @@ export async function queryCoach(request: { message: string }): Promise<CoachQue
   );
 }
 
+// Same formulas as the API: apps/api/app/services/ecosystem_service.py.
+const HEART_RATE_ZONES = [
+  { from: 0, name: "Zone 1 (Recovery)", description: "Easy effort. You can talk normally.", effect: "Warm-up and recovery" },
+  { from: 0.6, name: "Zone 2 (Endurance)", description: "Steady effort you can hold for a long time.", effect: "Builds basic endurance" },
+  { from: 0.7, name: "Zone 3 (Aerobic)", description: "Moderate to hard effort. Talking gets harder.", effect: "Improves aerobic fitness" },
+  { from: 0.8, name: "Zone 4 (Threshold)", description: "Hard effort you can hold for a limited time.", effect: "Raises the pace you can sustain" },
+  { from: 0.9, name: "Zone 5 (Maximum)", description: "Very hard effort for short bursts.", effect: "Trains peak effort" },
+];
+
+function heartRateZone(req: HeartRateStreamRequest): HeartRateZoneAnalysis {
+  const resting = req.resting_heart_rate ?? 60;
+  const maxHr = Math.round(208 - 0.7 * (req.athlete_age ?? 25));
+  const reserve = Math.max(30, maxHr - resting);
+  const share = Math.min(1, Math.max(0, (req.current_heart_rate - resting) / reserve));
+  const index = HEART_RATE_ZONES.findLastIndex((z) => share >= z.from);
+  const zone = HEART_RATE_ZONES[index];
+  const bpmAt = (part: number) => Math.round(resting + part * reserve);
+  const next = HEART_RATE_ZONES[index + 1];
+
+  return {
+    current_bpm: req.current_heart_rate,
+    max_heart_rate: maxHr,
+    heart_rate_reserve_pct: Math.round(share * 100),
+    current_zone: zone.name,
+    zone_description: zone.description,
+    target_bpm_range: !next ? `Above ${bpmAt(zone.from)} BPM` : index === 0 ? `Below ${bpmAt(next.from)} BPM` : `${bpmAt(zone.from)}-${bpmAt(next.from)} BPM`,
+    training_effect: zone.effect,
+    timestamp: new Date().toISOString(),
+  };
+}
+
 export async function analyzeHeartRate(req: HeartRateStreamRequest): Promise<HeartRateZoneAnalysis> {
   return apiFetch<HeartRateZoneAnalysis>(
-    "/api/v1/ecosystem/heart-rate/analyze",
+    "/api/v1/ecosystem/heart-rate",
     {
       method: "POST",
       body: JSON.stringify(req),
     },
-    () => {
-      const bpm = req.current_heart_rate;
-      const maxHr = 220 - (req.athlete_age || 25);
-      const zone = bpm < 115 ? "Zone 1" : bpm < 140 ? "Zone 2" : bpm < 160 ? "Zone 3" : bpm < 175 ? "Zone 4" : "Zone 5";
-      return {
-        current_bpm: bpm,
-        max_heart_rate: maxHr,
-        heart_rate_reserve_pct: Math.round(((bpm - (req.resting_heart_rate || 60)) / (maxHr - (req.resting_heart_rate || 60))) * 100),
-        current_zone: zone,
-        zone_description: zone === "Zone 2" ? "Aerobic base endurance & optimal fat oxidation" : "Anaerobic / performance capacity",
-        target_bpm_range: `${Math.round(maxHr * 0.6)}-${Math.round(maxHr * 0.75)} BPM`,
-        training_effect: "Cardiovascular efficiency and mitochondrial density enhancement",
-        timestamp: new Date().toISOString(),
-      };
-    }
+    () => heartRateZone(req)
   );
 }
 
@@ -301,12 +322,32 @@ export function nutritionInputError(req: NutritionPlanRequest): string | null {
   return null;
 }
 
+// Scales the portion so the meal matches its share of the daily target.
+function sampleMeal(meal_name: string, timing: string, targetCalories: number, item: MealItem): MealSchedule {
+  const target = Math.round(targetCalories);
+  const portion = target / item.calories;
+  return {
+    meal_name,
+    timing,
+    target_calories: target,
+    recommended_items: [
+      {
+        name: item.name,
+        calories: target,
+        protein_grams: Math.round(item.protein_grams * portion),
+        carbs_grams: Math.round(item.carbs_grams * portion),
+        fat_grams: Math.round(item.fat_grams * portion),
+      },
+    ],
+  };
+}
+
 export async function calculateNutritionPlan(req: NutritionPlanRequest): Promise<NutritionPlanResponse> {
   const inputError = nutritionInputError(req);
   if (inputError) throw new Error(inputError);
 
   return apiFetch<NutritionPlanResponse>(
-    "/api/v1/nutrition/calculate",
+    "/api/v1/nutrition/calculate-plan",
     {
       method: "POST",
       body: JSON.stringify(req),
@@ -344,30 +385,9 @@ export async function calculateNutritionPlan(req: NutritionPlanRequest): Promise
           fat_percentage: Math.round(((fatGrams * 9) / macroCalories) * 100),
         },
         meals: [
-          {
-            meal_name: "Pre-Workout Fuel",
-            timing: "07:30 AM",
-            target_calories: Math.round(targetCalories * 0.25),
-            recommended_items: [
-              { name: "Oatmeal with whey isolate & berries", calories: 450, protein_grams: 35, carbs_grams: 60, fat_grams: 8 },
-            ],
-          },
-          {
-            meal_name: "Post-Workout Anabolic Window",
-            timing: "12:30 PM",
-            target_calories: Math.round(targetCalories * 0.35),
-            recommended_items: [
-              { name: "Grilled chicken breast, jasmine rice & steamed broccoli", calories: 650, protein_grams: 55, carbs_grams: 75, fat_grams: 12 },
-            ],
-          },
-          {
-            meal_name: "Recovery Dinner",
-            timing: "07:00 PM",
-            target_calories: Math.round(targetCalories * 0.3),
-            recommended_items: [
-              { name: "Wild salmon fillet, roasted sweet potato & asparagus", calories: 550, protein_grams: 45, carbs_grams: 40, fat_grams: 18 },
-            ],
-          },
+          sampleMeal("Breakfast", "07:30 AM", targetCalories * 0.3, { name: "Oatmeal with whey isolate & berries", calories: 450, protein_grams: 35, carbs_grams: 60, fat_grams: 8 }),
+          sampleMeal("Lunch", "12:30 PM", targetCalories * 0.35, { name: "Grilled chicken breast, jasmine rice & steamed broccoli", calories: 650, protein_grams: 55, carbs_grams: 75, fat_grams: 12 }),
+          sampleMeal("Dinner", "07:00 PM", targetCalories * 0.35, { name: "Wild salmon fillet, roasted sweet potato & asparagus", calories: 550, protein_grams: 45, carbs_grams: 40, fat_grams: 18 }),
         ],
         water_intake_liters: Math.round((req.weight_kg * 0.04) * 10) / 10,
       };
@@ -377,7 +397,7 @@ export async function calculateNutritionPlan(req: NutritionPlanRequest): Promise
 
 export async function fetchExercises(): Promise<ExerciseProfile[]> {
   return apiFetch<ExerciseProfile[]>(
-    "/api/v1/exercises",
+    "/api/v1/exercises/",
     { method: "GET" },
     () => [
       {

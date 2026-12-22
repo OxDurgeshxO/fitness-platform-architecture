@@ -11,7 +11,7 @@ export function Navbar() {
           <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-500 to-teal-400 flex items-center justify-center shadow-lg shadow-emerald-500/20">
             <Dumbbell className="w-5 h-5 text-slate-950 font-bold" />
           </div>
-          <div>
+          <div className="whitespace-nowrap">
             <span className="font-bold text-lg tracking-tight bg-gradient-to-r from-white via-slate-200 to-emerald-400 bg-clip-text text-transparent">
               AI Gym
             </span>
@@ -21,7 +21,7 @@ export function Navbar() {
           </div>
         </div>
 
-        <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+        <nav className="hidden md:flex items-center gap-3 lg:gap-6 whitespace-nowrap text-sm font-medium text-slate-400">
           <a href="#tracker" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
             <Activity className="w-4 h-4 text-emerald-400" />
             Pose Tracker

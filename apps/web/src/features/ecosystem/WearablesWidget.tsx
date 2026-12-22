@@ -150,13 +150,14 @@ export default function WearablesWidget() {
 
           {/* Interactive slider for manual verification */}
           <div className="w-full mt-4 space-y-1">
-            <div className="flex justify-between text-[11px] text-slate-500 font-mono">
+            <div className="flex justify-between text-[11px] text-slate-400 font-mono">
               <span>90 BPM</span>
               <span>Manual Override</span>
               <span>185 BPM</span>
             </div>
             <input
               type="range"
+              aria-label="Heart rate in beats per minute"
               min={90}
               max={185}
               value={bpm}
@@ -193,13 +194,13 @@ export default function WearablesWidget() {
 
           <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-800/80 text-xs">
             <div>
-              <span className="text-slate-500 block">Target Range:</span>
+              <span className="text-slate-400 block">Target Range:</span>
               <span className="font-semibold text-slate-200">
                 {zoneData?.target_bpm_range || "Calculating..."}
               </span>
             </div>
             <div>
-              <span className="text-slate-500 block">Physiological Adaptation:</span>
+              <span className="text-slate-400 block">Physiological Adaptation:</span>
               <span className="font-semibold text-emerald-400">
                 {zoneData?.training_effect || "Aerobic Conditioning"}
               </span>
@@ -212,7 +213,7 @@ export default function WearablesWidget() {
       <div className="space-y-2">
         <div className="flex justify-between text-xs text-slate-400 font-medium">
           <span>Current Zone</span>
-          <span className="text-slate-500">Zone 1 → Zone 5 (VO2 Max)</span>
+          <span className="text-slate-400">Zone 1 → Zone 5 (VO2 Max)</span>
         </div>
         <div className="grid grid-cols-5 gap-1.5 h-2.5 rounded-full overflow-hidden bg-slate-950 p-0.5 border border-slate-800">
           <div
