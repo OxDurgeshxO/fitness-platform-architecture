@@ -34,16 +34,6 @@ export interface HeartRateZoneAnalysis {
   timestamp: string;
 }
 
-export interface AthleteDataExportResponse {
-  athlete_profile: Record<string, string | number>;
-  session_count: number;
-  total_reps_completed: number;
-  total_calories_burned: number;
-  achievements_unlocked: string[];
-  compliance_standard: string;
-  exported_at: string;
-}
-
 export interface Achievement {
   id: string;
   title: string;
@@ -214,7 +204,7 @@ export async function analyzeHeartRate(req: HeartRateStreamRequest): Promise<Hea
       return {
         current_bpm: bpm,
         max_heart_rate: maxHr,
-        heart_rate_reserve_pct: Math.round(((bpm - (req.resting_heart_rate || 60)) / (maxHr - (req.resting_heart_rate || 60))) * 100) / 100,
+        heart_rate_reserve_pct: Math.round(((bpm - (req.resting_heart_rate || 60)) / (maxHr - (req.resting_heart_rate || 60))) * 100),
         current_zone: zone,
         zone_description: zone === "Zone 2" ? "Aerobic base endurance & optimal fat oxidation" : "Anaerobic / performance capacity",
         target_bpm_range: `${Math.round(maxHr * 0.6)}-${Math.round(maxHr * 0.75)} BPM`,
@@ -222,27 +212,6 @@ export async function analyzeHeartRate(req: HeartRateStreamRequest): Promise<Hea
         timestamp: new Date().toISOString(),
       };
     }
-  );
-}
-
-export async function exportAthleteData(): Promise<AthleteDataExportResponse> {
-  return apiFetch<AthleteDataExportResponse>(
-    "/api/v1/ecosystem/export",
-    { method: "GET" },
-    () => ({
-      athlete_profile: {
-        id: "usr_athlete_001",
-        name: "Verified Athlete",
-        weight_kg: 75,
-        experience_tier: "Intermediate",
-      },
-      session_count: 42,
-      total_reps_completed: 1240,
-      total_calories_burned: 14850,
-      achievements_unlocked: ["First Squat Rep", "Century Club", "Depth Champion", "Iron Knees"],
-      compliance_standard: "GDPR Art 20 & HIPAA Security Rule (Self-Hosted)",
-      exported_at: new Date().toISOString(),
-    })
   );
 }
 
@@ -281,7 +250,7 @@ export async function fetchAchievements(): Promise<Achievement[]> {
       {
         id: "ach_2",
         title: "Century Reps",
-        description: "Completed 100 flawless repetitions tracked via computer vision.",
+        description: "Completed 100 repetitions.",
         category: "consistency",
         xp_reward: 500,
         icon: "Crown",
@@ -306,11 +275,11 @@ export async function fetchLeaderboard(): Promise<LeaderboardEntry[]> {
     "/api/v1/gamification/leaderboard",
     { method: "GET" },
     () => [
-      { rank: 1, athlete_name: "Elena Rostova", level: 14, tier_title: "Elite Master", total_xp: 8940, streak_days: 38, badges_count: 18 },
-      { rank: 2, athlete_name: "Marcus Aurelius", level: 12, tier_title: "Grand Vanguard", total_xp: 7210, streak_days: 25, badges_count: 14 },
-      { rank: 3, athlete_name: "Aria Chen", level: 11, tier_title: "Grand Vanguard", total_xp: 6420, streak_days: 19, badges_count: 12 },
-      { rank: 4, athlete_name: "You (Verified)", level: 8, tier_title: "Biomechanical Vanguard", total_xp: 3850, streak_days: 14, badges_count: 8 },
-      { rank: 5, athlete_name: "David Kim", level: 7, tier_title: "Adept Mover", total_xp: 2900, streak_days: 9, badges_count: 6 },
+      { rank: 1, athlete_name: "Sample Athlete 1", level: 14, tier_title: "Elite Master", total_xp: 8940, streak_days: 38, badges_count: 18 },
+      { rank: 2, athlete_name: "Sample Athlete 2", level: 12, tier_title: "Grand Vanguard", total_xp: 7210, streak_days: 25, badges_count: 14 },
+      { rank: 3, athlete_name: "Sample Athlete 3", level: 11, tier_title: "Grand Vanguard", total_xp: 6420, streak_days: 19, badges_count: 12 },
+      { rank: 4, athlete_name: "You (sample)", level: 8, tier_title: "Biomechanical Vanguard", total_xp: 3850, streak_days: 14, badges_count: 8 },
+      { rank: 5, athlete_name: "Sample Athlete 4", level: 7, tier_title: "Adept Mover", total_xp: 2900, streak_days: 9, badges_count: 6 },
     ]
   );
 }
@@ -505,7 +474,7 @@ export async function logWorkoutSet(payload: {
       estimated_calories_burned: Math.round(payload.reps * 0.42 * 10) / 10,
       anabolic_strain_index: Math.round((payload.reps * 1.8 + payload.form_accuracy * 10) * 10) / 10,
       intensity_rating: "High",
-      feedback: "Optimal biomechanical cadence maintained.",
+      feedback: "Demo set with sample values, not measured from video.",
       timestamp: new Date().toLocaleTimeString(),
     })
   );

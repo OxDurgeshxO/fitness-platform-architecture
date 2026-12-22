@@ -16,9 +16,9 @@ export default function HomePage() {
           Interactive demo with sample data
         </div>
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
-          Intelligent Biomechanical{" "}
+          AI Gym{" "}
           <span className="bg-gradient-to-r from-emerald-400 via-teal-300 to-cyan-400 bg-clip-text text-transparent">
-            AI Fitness Coach
+            Fitness App Demo
           </span>
         </h1>
         <p className="text-base md:text-lg text-slate-400 leading-relaxed">
@@ -35,7 +35,7 @@ export default function HomePage() {
         <ExerciseCatalogGrid />
       </div>
 
-      {/* AI Nutritionist & Macro Planner */}
+      {/* Nutrition Planner */}
       <div id="nutrition">
         <NutritionCalculator />
       </div>
@@ -62,9 +62,9 @@ export default function HomePage() {
           <div className="w-10 h-10 rounded-xl bg-teal-500/10 border border-teal-500/20 flex items-center justify-center text-teal-400 mb-4">
             <ShieldCheck className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-white">Clean Architecture API</h3>
+          <h3 className="text-lg font-bold text-white">Backend API (not hosted)</h3>
           <p className="text-sm text-slate-400 mt-2 leading-relaxed">
-            FastAPI with strict layer boundaries: DDD domain models, repository pattern, asyncpg, and JWT OAuth2 auth.
+            The repository also has a FastAPI backend with token login and Postgres storage. This site runs without it and shows sample data.
           </p>
         </div>
 

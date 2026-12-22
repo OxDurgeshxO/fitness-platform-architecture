@@ -4,8 +4,8 @@ import { Navbar } from "@/components/Navbar";
 import { CoachChatDrawer } from "@/features/coach/CoachChatDrawer";
 
 export const metadata: Metadata = {
-  title: "AI Gym & Fitness Assistant | Intelligent Biomechanical Coach",
-  description: "Next-generation AI gym ecosystem combining computer vision pose detection and real-time coaching.",
+  title: "AI Gym | Fitness App Demo",
+  description: "Demo of a fitness app with an exercise library, nutrition planner, heart rate zones and sample rep counter. Pose detection is planned.",
 };
 
 export default function RootLayout({

@@ -58,7 +58,7 @@ export function CoachChatDrawer() {
         ...prev,
         {
           sender: "coach",
-          text: "My neural link is momentarily congested. Ensure the FastAPI backend is running on :8000.",
+          text: "Something went wrong. Please try again.",
         },
       ]);
     } finally {

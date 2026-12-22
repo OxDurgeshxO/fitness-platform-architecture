@@ -22,10 +22,10 @@ export function LeaderboardWidget() {
         <div>
           <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
             <Trophy className="w-6 h-6 text-amber-400" />
-            Athlete Progression & Global Leaderboard
+            Progress and Leaderboard (Demo)
           </h2>
           <p className="text-sm text-slate-400 mt-1">
-            Real-time XP leveling, streak tracking, and community competitive rankings
+            Sample data that shows how levels, streaks and rankings would look. These are not real people.
           </p>
         </div>
 
@@ -38,7 +38,7 @@ export function LeaderboardWidget() {
                 : "bg-slate-900 border border-slate-800 text-slate-400 hover:text-white"
             }`}
           >
-            Global Rankings
+            Sample Rankings
           </button>
           <button
             onClick={() => setActiveTab("badges")}

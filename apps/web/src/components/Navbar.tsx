@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { Activity, Dumbbell, ShieldCheck, Flame } from "lucide-react";
+import { Activity, Dumbbell, Code2, Flame } from "lucide-react";
 
 export function Navbar() {
   return (
@@ -24,7 +24,7 @@ export function Navbar() {
         <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
           <a href="#tracker" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
             <Activity className="w-4 h-4 text-emerald-400" />
-            Live Pose Tracker
+            Pose Tracker
           </a>
           <a href="#exercises" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
             <Flame className="w-4 h-4 text-amber-400" />
@@ -32,27 +32,26 @@ export function Navbar() {
           </a>
           <a href="#nutrition" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
             <Dumbbell className="w-4 h-4 text-cyan-400" />
-            AI Nutritionist
+            Nutrition
           </a>
           <a href="#gamification" className="hover:text-emerald-400 transition-colors flex items-center gap-1.5">
             <Activity className="w-4 h-4 text-yellow-400" />
             Leaderboard
           </a>
           <a
-            href="http://127.0.0.1:8000/api/v1/docs"
+            href="https://github.com/OxDurgeshxO/fitness-platform-architecture"
             target="_blank"
             rel="noopener noreferrer"
             className="hover:text-emerald-400 transition-colors flex items-center gap-1.5"
           >
-            <ShieldCheck className="w-4 h-4 text-teal-400" />
-            Backend API Docs
+            <Code2 className="w-4 h-4 text-teal-400" />
+            Source Code
           </a>
         </nav>
 
         <div className="flex items-center gap-3">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 animate-pulse">
-            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-            FastAPI Live :8000
+          <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
+            Demo
           </span>
         </div>
       </div>
