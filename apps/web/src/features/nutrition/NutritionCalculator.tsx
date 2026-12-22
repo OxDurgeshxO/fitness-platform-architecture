@@ -44,10 +44,10 @@ export function NutritionCalculator() {
       <div className="border-b border-slate-800 pb-4">
         <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
           <Utensils className="w-6 h-6 text-emerald-400" />
-          AI Nutritionist & Anabolic Macro Planner
+          Nutrition and Macro Planner
         </h2>
         <p className="text-sm text-slate-400 mt-1">
-          Precision Mifflin-St Jeor TDEE calculation & high-protein nutrient partitioning tailored to athlete goals
+          Estimates daily calories with the Mifflin-St Jeor formula, then splits them into protein, carbs and fat
         </p>
       </div>
 
@@ -137,7 +137,7 @@ export function NutritionCalculator() {
             disabled={loading}
             className="w-full mt-2 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm transition-all shadow-lg shadow-emerald-500/20 flex items-center justify-center gap-2"
           >
-            {loading ? "Calculating..." : "Generate AI Nutrition Plan"}
+            {loading ? "Calculating..." : "Generate Nutrition Plan"}
             <ChevronRight className="w-4 h-4" />
           </button>
 
@@ -249,7 +249,7 @@ export function NutritionCalculator() {
               <Utensils className="w-12 h-12 text-slate-700 mb-3" />
               <p className="text-slate-400 font-medium text-sm">No plan generated yet</p>
               <p className="text-xs text-slate-500 max-w-sm mt-1">
-                Enter your physical parameters and click &ldquo;Generate AI Nutrition Plan&rdquo; to calculate TDEE and meal breakdown.
+                Enter your physical parameters and click &ldquo;Generate Nutrition Plan&rdquo; to calculate TDEE and meal breakdown.
               </p>
             </div>
           )}

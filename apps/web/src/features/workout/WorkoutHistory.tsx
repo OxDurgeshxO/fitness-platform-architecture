@@ -24,7 +24,7 @@ export function WorkoutHistory({ logs, onClear }: WorkoutHistoryProps) {
       <div className="flex items-center justify-between border-b border-slate-800 pb-3">
         <h3 className="text-lg md:text-xl font-bold tracking-tight text-white flex items-center gap-2">
           <Trophy className="w-5 h-5 text-amber-400" />
-          Live Session Performance Ledger
+          Sets Logged in This Demo
         </h3>
         <button
           onClick={onClear}

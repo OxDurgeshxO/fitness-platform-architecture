@@ -41,7 +41,7 @@ export function ExerciseCatalogGrid() {
             Biomechanical Exercise Catalog
           </h2>
           <p className="text-sm text-slate-400 mt-1">
-            Official kinematics profiles with joint angle tracking thresholds from FastAPI backend
+            Target muscles, joint angle ranges and form cues for each exercise
           </p>
         </div>
 

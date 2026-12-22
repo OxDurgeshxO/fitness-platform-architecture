@@ -1,12 +1,10 @@
 "use client";
 
 import React, { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   analyzeHeartRate,
-  exportAthleteData,
   HeartRateZoneAnalysis,
-  AthleteDataExportResponse,
 } from "../../lib/api";
 
 const ZONE_COLORS: Record<string, { bg: string; text: string; border: string; bar: string }> = {
@@ -44,12 +42,8 @@ const ZONE_COLORS: Record<string, { bg: string; text: string; border: string; ba
 
 export default function WearablesWidget() {
   const [bpm, setBpm] = useState<number>(142);
-  const [device, setDevice] = useState<string>("Apple Watch Ultra 2");
   const [zoneData, setZoneData] = useState<HeartRateZoneAnalysis | null>(null);
   const [isLiveStreaming, setIsLiveStreaming] = useState<boolean>(true);
-  const [exportData, setExportData] = useState<AthleteDataExportResponse | null>(null);
-  const [isExporting, setIsExporting] = useState<boolean>(false);
-  const [exportSuccess, setExportSuccess] = useState<boolean>(false);
 
   // Sync heart rate analysis
   useEffect(() => {
@@ -60,7 +54,6 @@ export default function WearablesWidget() {
           athlete_age: 26,
           resting_heart_rate: 54,
           current_heart_rate: bpm,
-          device_name: device,
         });
         if (isMounted) {
           setZoneData(res);
@@ -73,7 +66,7 @@ export default function WearablesWidget() {
     return () => {
       isMounted = false;
     };
-  }, [bpm, device]);
+  }, [bpm]);
 
   // Simulated live biometric streaming
   useEffect(() => {
@@ -86,34 +79,6 @@ export default function WearablesWidget() {
     }, 2800);
     return () => clearInterval(interval);
   }, [isLiveStreaming]);
-
-  const handleExportData = async () => {
-    setIsExporting(true);
-    try {
-      const data = await exportAthleteData();
-      setExportData(data);
-      setExportSuccess(true);
-
-      // Create downloadable JSON blob
-      const blob = new Blob([JSON.stringify(data, null, 2)], {
-        type: "application/json",
-      });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement("a");
-      a.href = url;
-      a.download = `athlete_fitness_export_${Date.now()}.json`;
-      document.body.appendChild(a);
-      a.click();
-      document.body.removeChild(a);
-      URL.revokeObjectURL(url);
-
-      setTimeout(() => setExportSuccess(false), 3500);
-    } catch (err) {
-      console.error("Export failure:", err);
-    } finally {
-      setIsExporting(false);
-    }
-  };
 
   const zoneKey = zoneData ? zoneData.current_zone.split(" ")[0] + " " + zoneData.current_zone.split(" ")[1] : "Zone 2";
   const colors = ZONE_COLORS[zoneKey] || ZONE_COLORS["Zone 2"];
@@ -137,26 +102,16 @@ export default function WearablesWidget() {
               />
             </span>
             <h2 className="text-xl font-bold tracking-tight text-white">
-              Wearables & Biometric Ecosystem
+              Heart Rate Zones (Demo)
             </h2>
           </div>
           <p className="text-xs text-slate-400 mt-1">
-            Real-time Tanaka/Karvonen metabolic zone telemetry & GDPR portable export
+            The heart rate is simulated for a 26-year-old. No watch or chest strap is connected.
           </p>
         </div>
 
-        {/* Live Simulator & Device Select */}
+        {/* Simulation control */}
         <div className="flex items-center gap-3">
-          <select
-            value={device}
-            onChange={(e) => setDevice(e.target.value)}
-            className="rounded-lg bg-slate-800 border border-slate-700 px-3 py-1.5 text-xs text-slate-200 focus:outline-none focus:ring-1 focus:ring-emerald-500"
-          >
-            <option value="Apple Watch Ultra 2">Apple Watch Ultra 2</option>
-            <option value="Garmin Forerunner 965">Garmin Forerunner 965</option>
-            <option value="Polar H10 Chest Strap">Polar H10 Chest Strap</option>
-            <option value="WHOOP 4.0 Strap">WHOOP 4.0 Strap</option>
-          </select>
           <button
             onClick={() => setIsLiveStreaming(!isLiveStreaming)}
             className={`px-3 py-1.5 rounded-lg text-xs font-medium transition-all ${
@@ -165,7 +120,7 @@ export default function WearablesWidget() {
                 : "bg-slate-800 text-slate-400 border border-slate-700 hover:text-white"
             }`}
           >
-            {isLiveStreaming ? "Pause Live Sync" : "Resume Stream"}
+            {isLiveStreaming ? "Pause Simulation" : "Resume Simulation"}
           </button>
         </div>
       </div>
@@ -233,14 +188,14 @@ export default function WearablesWidget() {
           </div>
 
           <p className="text-xs text-slate-300 leading-relaxed">
-            {zoneData?.zone_description || "Real-time autonomic feedback streaming."}
+            {zoneData?.zone_description || "Calculating..."}
           </p>
 
           <div className="grid grid-cols-2 gap-3 pt-2 border-t border-slate-800/80 text-xs">
             <div>
               <span className="text-slate-500 block">Target Range:</span>
               <span className="font-semibold text-slate-200">
-                {zoneData?.target_bpm_range || "Syncing"}
+                {zoneData?.target_bpm_range || "Calculating..."}
               </span>
             </div>
             <div>
@@ -256,7 +211,7 @@ export default function WearablesWidget() {
       {/* 5-Zone Progression Bar */}
       <div className="space-y-2">
         <div className="flex justify-between text-xs text-slate-400 font-medium">
-          <span>Metabolic Zone Distribution</span>
+          <span>Current Zone</span>
           <span className="text-slate-500">Zone 1 → Zone 5 (VO2 Max)</span>
         </div>
         <div className="grid grid-cols-5 gap-1.5 h-2.5 rounded-full overflow-hidden bg-slate-950 p-0.5 border border-slate-800">
@@ -288,39 +243,6 @@ export default function WearablesWidget() {
         </div>
       </div>
 
-      {/* Data Sovereignty & GDPR/HIPAA Export Panel */}
-      <div className="rounded-xl bg-gradient-to-r from-slate-950 via-slate-900 to-slate-950 border border-slate-800/80 p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
-        <div className="space-y-1">
-          <div className="flex items-center gap-2">
-            <span className="text-xs uppercase font-bold tracking-wider text-emerald-400">
-              Data Sovereignty & Portability
-            </span>
-            <span className="text-[10px] px-2 py-0.5 rounded bg-emerald-500/10 text-emerald-400 border border-emerald-500/30 font-mono">
-              GDPR Art. 20 / HIPAA
-            </span>
-          </div>
-          <p className="text-xs text-slate-400">
-            Export complete encrypted fitness telemetry, biomechanical scores, and workout logs as JSON.
-          </p>
-        </div>
-
-        <button
-          onClick={handleExportData}
-          disabled={isExporting}
-          className="whitespace-nowrap px-4 py-2.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-xs tracking-tight transition-all shadow-lg shadow-emerald-500/20 active:scale-95 disabled:opacity-50"
-        >
-          {isExporting ? (
-            <span className="flex items-center gap-2">
-              <span className="animate-spin h-3.5 w-3.5 border-2 border-slate-950 border-t-transparent rounded-full" />
-              Packaging Archive...
-            </span>
-          ) : exportSuccess ? (
-            <span className="text-emerald-950 font-black">✓ Export Downloaded</span>
-          ) : (
-            "Export Telemetry (.json)"
-          )}
-        </button>
-      </div>
     </div>
   );
 }
