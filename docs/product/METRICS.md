@@ -1,5 +1,7 @@
 # Telemetry, Accuracy & Engineering Metrics
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## 1. Biomechanical & Computer Vision Metrics
 | Metric Name | Mathematical Definition | Target Threshold | Monitoring Mechanism |
 | :--- | :--- | :--- | :--- |

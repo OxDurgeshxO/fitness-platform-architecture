@@ -1,5 +1,7 @@
 # Computer Vision Pose Pipeline & Real-Time Kinematics
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## 1. End-to-End Pipeline Architecture
 The Computer Vision Pose Pipeline captures real-time video frames from commodity cameras, estimates 33 3D skeletal landmarks at the edge, conditions coordinates using adaptive low-pass filtering, computes anatomical joint angles, and feeds a deterministic state machine.
 

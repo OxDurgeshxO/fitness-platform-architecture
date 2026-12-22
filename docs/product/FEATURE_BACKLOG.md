@@ -1,5 +1,7 @@
 # Product Feature Backlog & MoSCoW Prioritization
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Prioritization Methodology
 Items are prioritized using the MoSCoW framework (Must have, Should have, Could have, Won't have) and scored using the ICE framework (Impact, Confidence, Ease: 1-10 scale).
 

@@ -1,5 +1,7 @@
 # Product Charter: AI Biomechanical Fitness Platform
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Executive Summary
 The AI Biomechanical Fitness Platform is a real-time, privacy-first computer vision and generative AI coaching system designed to bring elite biomechanical coaching to athletes without expensive hardware sensors or intrusive cloud video transmission. By executing real-time pose estimation and kinematic state machines at the edge, the platform delivers instantaneous auditory and visual form corrections, rep counting, and personalized post-session physiological analysis.
 

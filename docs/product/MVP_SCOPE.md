@@ -1,5 +1,7 @@
 # MVP Scope & Delivery Boundaries
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## 1. Executive Definition of MVP
 The Minimum Viable Product (MVP) delivers **one flawless, vertically integrated exercise slice: the Barbell / Bodyweight Squat**. The MVP proves the end-to-end viability of sub-150ms edge computer vision, deterministic biomechanical state machine rep counting, real-time audio coaching cues, and AI-driven post-workout physiological analysis without requiring specialized hardware or cloud video streaming.
 

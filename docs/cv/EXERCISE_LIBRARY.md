@@ -1,5 +1,7 @@
 # Exercise Library & Movement Specifications
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Overview
 Defines the biomechanical joint tracking, thresholds, and state definitions across the platform's supported movements.
 

@@ -1,5 +1,7 @@
 # Data Model & Relational Schema Architecture
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## 1. Entity-Relationship Diagram (ERD)
 
 ```mermaid

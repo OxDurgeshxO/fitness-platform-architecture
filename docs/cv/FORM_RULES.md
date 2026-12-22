@@ -1,5 +1,7 @@
 # Biomechanical Form Rules & Kinematic Thresholds
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Overview
 This document formalizes the mathematical logic, threshold constants, and temporal hysteresis windows used to evaluate repetition validity and form defects in the Squat State Machine.
 

@@ -1,5 +1,7 @@
 # Prompt Registry & Contract Specifications
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Registry Governance
 All prompts powering the AI Biomechanical Coaching Engine are strictly versioned, immutable once committed, and accompanied by automated schema validation and eval test cases.
 

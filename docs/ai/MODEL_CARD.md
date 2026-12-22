@@ -1,5 +1,7 @@
 # Model Card: AI Biomechanical Coaching Engine
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## 1. Model Details
 - **Model Name**: AI Biomechanical Coaching Engine (`@fitness/ai`)
 - **Version**: `1.0.0`

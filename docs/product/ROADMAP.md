@@ -1,5 +1,7 @@
 # Product Roadmap: 2026 – 2027
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Roadmap Overview
 A phased execution plan taking the AI Biomechanical Platform from a single-exercise MVP to an enterprise-grade multi-movement athletic intelligence operating system.
 
@@ -46,6 +48,5 @@ flowchart LR
 ## Phase 4: Enterprise, Clinical & Team Athletic OS (Q3 2027)
 - **Focus**: Sports medicine, physical therapy clinics, and university athletic departments.
 - **Deliverables**:
-  - **HIPAA-Compliant Electronic Health Record (EHR) Export**: Direct HL7 / FHIR export for post-operative orthopedic recovery tracking.
   - **Team Dashboard**: Multi-athlete roster view for collegiate strength and conditioning directors.
   - **Federated Edge Learning**: Anonymized on-device model fine-tuning to improve landmark accuracy on diverse clothing styles and body types without centralizing user images.

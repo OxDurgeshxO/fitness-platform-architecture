@@ -1,5 +1,7 @@
 # Event Schema & Domain Contracts
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## 1. Event Architecture Overview
 The platform uses asynchronous domain events conformant to the **CloudEvents v1.0.2** specification. Events are dispatched over the internal pub/sub message bus (Redis) and streamed to connected clients via WebSockets (`apps/realtime-service`).
 
