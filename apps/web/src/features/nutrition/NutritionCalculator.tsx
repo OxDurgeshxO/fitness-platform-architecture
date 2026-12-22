@@ -2,7 +2,7 @@
 
 import React, { useState } from "react";
 import { Utensils, Flame, Droplets, PieChart, Clock, Sparkles, Check, ChevronRight } from "lucide-react";
-import { calculateNutritionPlan, NutritionPlanRequest, NutritionPlanResponse } from "@/lib/api";
+import { calculateNutritionPlan, MIN_DAILY_CALORIES, nutritionInputError, NutritionPlanRequest, NutritionPlanResponse } from "@/lib/api";
 
 export function NutritionCalculator() {
   const [formData, setFormData] = useState<NutritionPlanRequest>({
@@ -16,15 +16,24 @@ export function NutritionCalculator() {
 
   const [loading, setLoading] = useState(false);
   const [plan, setPlan] = useState<NutritionPlanResponse | null>(null);
+  const [error, setError] = useState<string | null>(null);
 
   const handleCalculate = async (e?: React.FormEvent) => {
     if (e) e.preventDefault();
+    const inputError = nutritionInputError(formData);
+    setError(inputError);
+    if (inputError) {
+      setPlan(null);
+      return;
+    }
     setLoading(true);
     try {
       const data = await calculateNutritionPlan(formData);
       setPlan(data);
     } catch (err) {
       console.error("Calculation failed:", err);
+      setPlan(null);
+      setError("The plan could not be calculated. Please try again.");
     } finally {
       setLoading(false);
     }
@@ -131,6 +140,15 @@ export function NutritionCalculator() {
             {loading ? "Calculating..." : "Generate AI Nutrition Plan"}
             <ChevronRight className="w-4 h-4" />
           </button>
+
+          {error && (
+            <p role="alert" className="text-xs text-rose-300">
+              {error}
+            </p>
+          )}
+          <p className="text-xs text-slate-400">
+            Estimates only, not medical advice. Targets never go below {MIN_DAILY_CALORIES} kcal a day.
+          </p>
         </div>
 
         {/* Results Panel */}
