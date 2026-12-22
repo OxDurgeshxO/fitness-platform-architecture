@@ -1,5 +1,7 @@
 # C4 Architecture: System Context
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## System Context Diagram
 The System Context diagram illustrates the AI Biomechanical Fitness Platform, its human actors, and external system integrations.
 

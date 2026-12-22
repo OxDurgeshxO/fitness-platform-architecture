@@ -1,5 +1,7 @@
 # Competitive Analysis & Strategic Positioning
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Executive Landscape
 The connected fitness market is divided between high-cost proprietary hardware ecosystems (Tonal, Peloton Guide, Tempo Studio) and passive mobile logging software (Strong, Hevy, Whoop). The AI Biomechanical Fitness Platform occupies the unserved sweet spot: **Commodity hardware accessibility with medical-grade biomechanical precision and zero privacy compromises.**
 

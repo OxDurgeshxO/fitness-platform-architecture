@@ -1,5 +1,7 @@
 # Biomechanical Dataset Strategy & Validation Corpus
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Overview
 High kinematic reliability across diverse environments requires a disciplined dataset curation, synthetic augmentation, and manual annotation strategy.
 

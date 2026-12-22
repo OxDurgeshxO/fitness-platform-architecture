@@ -1,5 +1,7 @@
 # AI Architecture: Hybrid Deterministic & Generative Coaching System
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Architectural Overview
 The AI Coaching System employs a **two-tier hybrid architecture**:
 1. **Tier 1 (Edge Deterministic Perception & Safety Engine)**: Runs client-side at 30-60 FPS using MediaPipe BlazePose and mathematical kinematic state machines. Evaluates raw joint vectors, detects acute form degradation (valgus collapse, lumbar shear), and triggers instant auditory alerts ($<150\text{ ms}$).

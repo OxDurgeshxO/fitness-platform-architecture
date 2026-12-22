@@ -1,5 +1,7 @@
 # C4 Architecture: Container Diagram
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Container Diagram
 The Container diagram illustrates the high-level services, frontends, data stores, and communication protocols composing the AI Biomechanical Platform.
 

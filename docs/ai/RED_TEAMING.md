@@ -1,5 +1,7 @@
 # AI Red-Teaming Plan & Adversarial Attack Ledger
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Overview
 This document defines the methodology, test vectors, and mitigation verification for adversarial stress testing of the AI Biomechanical Coaching Engine.
 

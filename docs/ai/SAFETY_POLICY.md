@@ -1,5 +1,7 @@
 # AI Coaching Safety Policy & Medical Boundaries
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Executive Statement
 The AI Biomechanical Coaching Engine is designed solely for **athletic performance enhancement and kinematic education**. It is **NOT** a medical diagnostic device, physical therapy clinic, or physician substitute. This policy defines the strict behavioral, algorithmic, and legal boundaries of all generative AI components.
 

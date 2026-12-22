@@ -1,5 +1,7 @@
 # API Contracts & HTTP / WebSocket Specifications
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Overview
 All REST endpoints adhere to OpenAPI 3.1 standards, return JSON envelopes, enforce strict HTTP status semantics, and format timestamps in ISO-8601 UTC. Real-time telemetry communicates over WebSocket protocol on port `:8080`.
 

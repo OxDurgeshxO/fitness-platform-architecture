@@ -1,5 +1,7 @@
 # Athlete & Coach Personas
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Overview
 User personas guide kinematic sensitivity, auditory cue density, safety thresholds, and feedback tone across the AI Biomechanical Platform.
 

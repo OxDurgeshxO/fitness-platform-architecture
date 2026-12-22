@@ -1,5 +1,7 @@
 # End-to-End User Journeys
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Overview
 This document specifies the step-by-step user experience across four primary flows: Camera Onboarding & Calibration, Live Squat Tracking Session, Real-Time In-Flight Coaching, and Post-Workout Review.
 

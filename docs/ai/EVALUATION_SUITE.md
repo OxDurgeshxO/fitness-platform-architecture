@@ -1,5 +1,7 @@
 # AI Evaluation Suite & Automated Safety Verification
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## Overview
 To prevent hallucination, tone drift, latency degradation, and safety breaches, every release must pass the automated AI Evaluation Suite prior to deployment.
 

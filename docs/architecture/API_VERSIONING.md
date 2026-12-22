@@ -1,5 +1,7 @@
 # API Versioning, Deprecation & Backward Compatibility Policy
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## 1. Versioning Strategy
 The platform uses **URI path versioning** (`/api/v1/`) combined with semantic versioning on npm/pnpm workspace packages (`@fitness/types`, `@fitness/cv`, `@fitness/ai`).
 

@@ -1,5 +1,7 @@
 # Computer Vision Evaluation Protocol & Benchmark Gates
 
+> **Design note.** This describes early plans. Much of it was never built or has been removed, and its numbers are targets, not measurements. See the [README](../../README.md) for what exists today.
+
 ## 1. Benchmarking Protocol
 Every pull request or update to the computer vision pipeline (`packages/cv` or `packages/pose-engine`) must execute the automated kinematic evaluation protocol against the Golden Validation Corpus.
 
