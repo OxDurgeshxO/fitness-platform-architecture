@@ -15,7 +15,7 @@
     "@fitness/core": "workspace:*",
     "@fitness/cv": "workspace:*",
     "@fitness/ai": "workspace:*",
-    "ws": "^8.23.2"
+    "ws": "^8.23.3"
   },
   "devDependencies": {
     "@types/ws": "^8.5.14",
