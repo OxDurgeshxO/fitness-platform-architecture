@@ -13,7 +13,7 @@ export default function HomePage() {
       <section className="text-center space-y-4 max-w-3xl mx-auto">
         <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
           <Sparkles className="w-3.5 h-3.5" />
-          Powered by MediaPipe & FastAPI Clean Architecture
+          Interactive demo with sample data
         </div>
         <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight text-white leading-tight">
           Intelligent Biomechanical{" "}
@@ -22,8 +22,8 @@ export default function HomePage() {
           </span>
         </h1>
         <p className="text-base md:text-lg text-slate-400 leading-relaxed">
-          Real-time 33-point computer vision pose estimation, automated rep cadence counting,
-          and dynamic posture correction engineered for enterprise fitness centers and athletes.
+          Try the exercise library, nutrition planner and rep counter. Camera-based pose detection
+          is planned and not connected yet.
         </p>
       </section>
 
@@ -52,9 +52,9 @@ export default function HomePage() {
           <div className="w-10 h-10 rounded-xl bg-emerald-500/10 border border-emerald-500/20 flex items-center justify-center text-emerald-400 mb-4">
             <Cpu className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-white">Edge Computer Vision</h3>
+          <h3 className="text-lg font-bold text-white">Computer Vision (planned)</h3>
           <p className="text-sm text-slate-400 mt-2 leading-relaxed">
-            Client-side WebGL acceleration paired with async Python MediaPipe backend for sub-50ms latency.
+            MediaPipe pose detection from the camera, to replace the sample values in the tracker above.
           </p>
         </div>
 
@@ -72,9 +72,9 @@ export default function HomePage() {
           <div className="w-10 h-10 rounded-xl bg-cyan-500/10 border border-cyan-500/20 flex items-center justify-center text-cyan-400 mb-4">
             <Dumbbell className="w-5 h-5" />
           </div>
-          <h3 className="text-lg font-bold text-white">Automated Cadence</h3>
+          <h3 className="text-lg font-bold text-white">Automated Cadence (planned)</h3>
           <p className="text-sm text-slate-400 mt-2 leading-relaxed">
-            Joint angle vertex mathematics (hip-knee-ankle) tracking full eccentric and concentric rep phases.
+            Joint angle vertex mathematics (hip-knee-ankle) to track the full eccentric and concentric phases of each rep.
           </p>
         </div>
       </section>

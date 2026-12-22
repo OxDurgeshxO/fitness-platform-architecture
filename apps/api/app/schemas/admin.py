@@ -6,10 +6,10 @@ from pydantic import BaseModel
 
 class SystemMetrics(BaseModel):
     total_users_registered: int
-    active_sessions_today: int
+    sessions_started_today: int
     total_workout_sets_logged: int
     total_estimated_calories_burned: float
-    average_kinematic_accuracy: float
+    average_form_accuracy_percent: float | None  # None until a set is logged
 
 
 class ServiceHealth(BaseModel):

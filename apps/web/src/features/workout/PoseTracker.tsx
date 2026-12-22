@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { Camera, CameraOff, Play, RotateCcw, Activity, CheckCircle2, AlertCircle, BookmarkCheck } from "lucide-react";
+import { Camera, CameraOff, Play, RotateCcw, Activity, AlertCircle, BookmarkCheck } from "lucide-react";
 import { useWorkoutStore } from "@/stores/workoutStore";
 import { logWorkoutSet, QuickWorkoutLogResponse } from "@/lib/api";
 import { WorkoutHistory } from "./WorkoutHistory";
@@ -27,7 +27,7 @@ export function PoseTracker() {
           setStreamError(null);
         })
         .catch((err) => {
-          setStreamError("Camera access denied or unavailable. Running in simulation mode.");
+          setStreamError("Camera access denied or unavailable. You can still add demo reps.");
         });
     } else {
       if (videoRef.current && videoRef.current.srcObject) {
@@ -67,20 +67,20 @@ export function PoseTracker() {
     };
   }, [isStreaming]);
 
-  // Simulated rep trigger for demo/verification
+  // Demo only: no pose detection runs in this app yet, so these values are fixed samples.
   const simulateRep = () => {
     incrementReps();
     updateTelemetry({
       angle: 85.0,
       stage: "down",
-      feedback: "Great depth! Driving up through heels.",
+      feedback: "Demo rep: sample feedback, not measured from your video.",
       accuracy: 98,
     });
     setTimeout(() => {
       updateTelemetry({
         angle: 175.0,
         stage: "up",
-        feedback: "Rep counted. Ready for next rep.",
+        feedback: "Demo rep added. Ready for the next one.",
       });
     }, 600);
   };
@@ -114,10 +114,10 @@ export function PoseTracker() {
         <div>
           <h2 className="text-xl md:text-2xl font-bold tracking-tight text-white flex items-center gap-2">
             <Activity className="w-6 h-6 text-emerald-400" />
-            Biomechanical AI Pose Tracker
+            Pose Tracker (Demo)
           </h2>
           <p className="text-sm text-slate-400 mt-1">
-            MediaPipe 33-landmark estimation coupled with FastAPI telemetry
+            Pose detection is not connected yet. The camera only shows your video, and the reps, angle and accuracy are sample values.
           </p>
         </div>
 
@@ -164,7 +164,7 @@ export function PoseTracker() {
               </div>
               <p className="text-slate-400 font-medium">Camera stream idle</p>
               <p className="text-xs text-slate-500 mt-1 max-w-sm">
-                Click &quot;Start Camera&quot; for real-time video or use simulation triggers below.
+                Click &quot;Start Camera&quot; to see your video, or add demo reps below.
               </p>
             </div>
           )}
@@ -176,7 +176,7 @@ export function PoseTracker() {
               STAGE: {stage.toUpperCase()}
             </div>
             <div className="px-3 py-1.5 rounded-lg bg-slate-950/80 border border-slate-800/80 backdrop-blur-md text-xs font-mono text-cyan-400">
-              JOINT ANGLE: {angle.toFixed(1)}°
+              SAMPLE ANGLE: {angle.toFixed(1)}°
             </div>
           </div>
 
@@ -192,24 +192,21 @@ export function PoseTracker() {
         <div className="flex flex-col justify-between gap-4">
           <div className="space-y-4">
             <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Completed Reps</span>
+              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Demo Reps</span>
               <div className="text-5xl font-extrabold text-white mt-1 font-mono tracking-tight text-emerald-400">
                 {reps}
               </div>
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Form Accuracy</span>
+              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Form Accuracy (sample)</span>
               <div className="text-3xl font-bold text-white mt-1 flex items-baseline gap-2">
                 <span>{accuracy}%</span>
-                <span className="text-xs text-emerald-400 font-semibold flex items-center gap-1">
-                  <CheckCircle2 className="w-3.5 h-3.5" /> Optimal biomechanics
-                </span>
               </div>
             </div>
 
             <div className="p-4 rounded-2xl bg-slate-950/60 border border-slate-800/80">
-              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">AI Coach Feedback</span>
+              <span className="text-xs font-semibold text-slate-400 uppercase tracking-wider">Feedback (sample)</span>
               <p className="text-sm text-slate-300 mt-2 font-medium leading-relaxed">
                 &ldquo;{feedback}&rdquo;
               </p>
@@ -223,7 +220,7 @@ export function PoseTracker() {
                 className="flex-1 flex items-center justify-center gap-1.5 py-2.5 px-3 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 text-xs font-semibold transition-colors"
               >
                 <Play className="w-3.5 h-3.5" />
-                Simulate Rep
+                Add Demo Rep
               </button>
               <button
                 onClick={handleCommitSet}

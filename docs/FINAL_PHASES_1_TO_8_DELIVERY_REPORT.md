@@ -45,7 +45,7 @@ The **AI-Gym-Fitness-Assistant** has been engineered from enterprise prompt spec
 ### Phase 6: Enterprise Platform & Security
 - **Security Middleware**: Comprehensive OWASP security response headers (`X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY`, `Strict-Transport-Security: max-age=63072000; includeSubDomains`, `X-XSS-Protection: 1; mode=block`).
 - **Audit Logging**: `X-Process-Time-Ms` middleware measuring API latency per request down to microsecond resolution.
-- **Admin Overview**: Administrative endpoint (`/api/v1/admin/overview`) reporting system health, memory stats, active worker pools, and database connectivity.
+- **Admin Overview**: Administrative endpoint (`/api/v1/admin/overview`) reporting user, session and set totals from the database, and database latency.
 
 ### Phase 7: Gamification & Growth Engine
 - **XP Formula & Level Progression**: Mathematical leveling model with quadratic XP scaling (`Total XP = 250 * level^1.8`).
