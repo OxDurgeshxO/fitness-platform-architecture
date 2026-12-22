@@ -60,8 +60,9 @@ export function NutritionCalculator() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-slate-400">Weight (kg)</label>
+              <label htmlFor="plan-weight" className="text-xs font-semibold text-slate-400">Weight (kg)</label>
               <input
+                id="plan-weight"
                 type="number"
                 value={formData.weight_kg}
                 onChange={(e) => setFormData({ ...formData, weight_kg: parseFloat(e.target.value) || 0 })}
@@ -69,8 +70,9 @@ export function NutritionCalculator() {
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-slate-400">Height (cm)</label>
+              <label htmlFor="plan-height" className="text-xs font-semibold text-slate-400">Height (cm)</label>
               <input
+                id="plan-height"
                 type="number"
                 value={formData.height_cm}
                 onChange={(e) => setFormData({ ...formData, height_cm: parseFloat(e.target.value) || 0 })}
@@ -81,8 +83,9 @@ export function NutritionCalculator() {
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="text-xs font-semibold text-slate-400">Age</label>
+              <label htmlFor="plan-age" className="text-xs font-semibold text-slate-400">Age</label>
               <input
+                id="plan-age"
                 type="number"
                 value={formData.age}
                 onChange={(e) => setFormData({ ...formData, age: parseInt(e.target.value) || 0 })}
@@ -90,8 +93,9 @@ export function NutritionCalculator() {
               />
             </div>
             <div>
-              <label className="text-xs font-semibold text-slate-400">Gender</label>
+              <label htmlFor="plan-gender" className="text-xs font-semibold text-slate-400">Gender</label>
               <select
+                id="plan-gender"
                 value={formData.gender}
                 onChange={(e) => setFormData({ ...formData, gender: e.target.value })}
                 className="w-full mt-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white text-sm outline-none focus:border-emerald-500"
@@ -103,8 +107,9 @@ export function NutritionCalculator() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-400">Activity Level</label>
+            <label htmlFor="plan-activity" className="text-xs font-semibold text-slate-400">Activity Level</label>
             <select
+              id="plan-activity"
               value={formData.activity_level}
               onChange={(e) => setFormData({ ...formData, activity_level: e.target.value })}
               className="w-full mt-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white text-sm outline-none focus:border-emerald-500"
@@ -118,8 +123,9 @@ export function NutritionCalculator() {
           </div>
 
           <div>
-            <label className="text-xs font-semibold text-slate-400">Primary Fitness Goal</label>
+            <label htmlFor="plan-goal" className="text-xs font-semibold text-slate-400">Primary Fitness Goal</label>
             <select
+              id="plan-goal"
               value={formData.goal}
               onChange={(e) => setFormData({ ...formData, goal: e.target.value })}
               className="w-full mt-1 bg-slate-950 border border-slate-800 rounded-xl px-3 py-2 text-white text-sm outline-none focus:border-emerald-500"
@@ -160,12 +166,12 @@ export function NutritionCalculator() {
                 <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-center">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">BMR</span>
                   <div className="text-2xl font-black text-white mt-1 font-mono">{plan.bmr}</div>
-                  <span className="text-[10px] text-slate-500">kcal basal</span>
+                  <span className="text-[10px] text-slate-400">kcal basal</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-900/60 border border-slate-800 text-center">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-slate-400">TDEE</span>
                   <div className="text-2xl font-black text-cyan-400 mt-1 font-mono">{plan.tdee}</div>
-                  <span className="text-[10px] text-slate-500">kcal expenditure</span>
+                  <span className="text-[10px] text-slate-400">kcal expenditure</span>
                 </div>
                 <div className="p-4 rounded-2xl bg-slate-900/80 border border-emerald-500/40 text-center ring-1 ring-emerald-500/30">
                   <span className="text-[11px] font-bold uppercase tracking-wider text-emerald-400 flex items-center justify-center gap-1">
@@ -179,7 +185,7 @@ export function NutritionCalculator() {
                     <Droplets className="w-3 h-3 text-cyan-400" /> Hydration
                   </span>
                   <div className="text-2xl font-black text-cyan-400 mt-1 font-mono">{plan.water_intake_liters}L</div>
-                  <span className="text-[10px] text-slate-500">water target</span>
+                  <span className="text-[10px] text-slate-400">water target</span>
                 </div>
               </div>
 
@@ -228,14 +234,14 @@ export function NutritionCalculator() {
                         <span className="font-bold text-slate-200">{meal.meal_name}</span>
                         <span className="font-mono text-emerald-400 font-semibold">{meal.target_calories} kcal</span>
                       </div>
-                      <div className="text-[11px] text-slate-500 font-mono flex items-center gap-1">
+                      <div className="text-[11px] text-slate-400 font-mono flex items-center gap-1">
                         <Clock className="w-3 h-3" /> {meal.timing}
                       </div>
                       <ul className="space-y-1 pt-1">
                         {meal.recommended_items.map((it, iIdx) => (
                           <li key={iIdx} className="text-xs text-slate-400 flex items-center justify-between">
                             <span>• {it.name}</span>
-                            <span className="text-[11px] text-slate-500 font-mono">{it.calories} kcal ({it.protein_grams}g P)</span>
+                            <span className="text-[11px] text-slate-400 font-mono">{it.calories} kcal ({it.protein_grams}g P)</span>
                           </li>
                         ))}
                       </ul>
@@ -248,7 +254,7 @@ export function NutritionCalculator() {
             <div className="h-full min-h-[300px] flex flex-col items-center justify-center p-8 rounded-2xl bg-slate-900/20 border border-slate-800/60 border-dashed text-center">
               <Utensils className="w-12 h-12 text-slate-700 mb-3" />
               <p className="text-slate-400 font-medium text-sm">No plan generated yet</p>
-              <p className="text-xs text-slate-500 max-w-sm mt-1">
+              <p className="text-xs text-slate-400 max-w-sm mt-1">
                 Enter your physical parameters and click &ldquo;Generate Nutrition Plan&rdquo; to calculate TDEE and meal breakdown.
               </p>
             </div>

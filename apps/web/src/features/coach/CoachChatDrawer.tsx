@@ -22,6 +22,12 @@ export function CoachChatDrawer() {
     },
   ]);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
+  const triggerRef = useRef<HTMLButtonElement | null>(null);
+
+  const close = () => {
+    setIsOpen(false);
+    triggerRef.current?.focus();
+  };
 
   useEffect(() => {
     messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
@@ -77,6 +83,9 @@ export function CoachChatDrawer() {
     <>
       {/* Floating Trigger Button */}
       <button
+        ref={triggerRef}
+        aria-label="Demo coach"
+        aria-expanded={isOpen}
         onClick={() => setIsOpen(!isOpen)}
         className="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 font-bold shadow-2xl shadow-emerald-500/40 hover:scale-105 transition-transform flex items-center gap-2 group"
       >
@@ -87,7 +96,11 @@ export function CoachChatDrawer() {
 
       {/* Slide-out Drawer */}
       {isOpen && (
-        <div className="fixed bottom-24 right-4 md:right-6 z-50 w-[92vw] sm:w-[440px] h-[580px] bg-slate-950/95 border border-slate-800 rounded-3xl shadow-2xl backdrop-blur-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200">
+        <div
+          role="dialog"
+          aria-label="Demo coach"
+          onKeyDown={(e) => e.key === "Escape" && close()}
+          className="fixed bottom-24 right-4 md:right-6 z-50 w-[92vw] sm:w-[440px] h-[580px] bg-slate-950/95 border border-slate-800 rounded-3xl shadow-2xl backdrop-blur-2xl flex flex-col overflow-hidden animate-in fade-in slide-in-from-bottom-6 duration-200">
           {/* Header */}
           <div className="p-4 border-b border-slate-800/80 bg-slate-900/50 flex items-center justify-between">
             <div className="flex items-center gap-3">
@@ -109,14 +122,17 @@ export function CoachChatDrawer() {
               <button
                 onClick={() => setTtsEnabled(!ttsEnabled)}
                 className={`p-2 rounded-xl transition-colors ${
-                  ttsEnabled ? "text-emerald-400 bg-emerald-500/10" : "text-slate-500 hover:text-slate-300"
+                  ttsEnabled ? "text-emerald-400 bg-emerald-500/10" : "text-slate-400 hover:text-slate-300"
                 }`}
                 title={ttsEnabled ? "Voice Audio Active" : "Voice Audio Muted"}
+                aria-label="Read answers aloud"
+                aria-pressed={ttsEnabled}
               >
                 {ttsEnabled ? <Volume2 className="w-4 h-4" /> : <VolumeX className="w-4 h-4" />}
               </button>
               <button
-                onClick={() => setIsOpen(false)}
+                onClick={close}
+                aria-label="Close coach"
                 className="p-2 rounded-xl text-slate-400 hover:text-white transition-colors"
               >
                 <X className="w-4 h-4" />
@@ -125,7 +141,7 @@ export function CoachChatDrawer() {
           </div>
 
           {/* Messages */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3.5">
+          <div role="log" aria-live="polite" className="flex-1 overflow-y-auto p-4 space-y-3.5">
             {messages.map((m, idx) => (
               <div
                 key={idx}
@@ -166,7 +182,7 @@ export function CoachChatDrawer() {
               </div>
             ))}
             {loading && (
-              <div className="flex items-center gap-2 text-xs text-slate-500 p-2 font-mono">
+              <div className="flex items-center gap-2 text-xs text-slate-400 p-2 font-mono">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-spin" />
                 Finding an answer...
               </div>
@@ -197,13 +213,16 @@ export function CoachChatDrawer() {
           >
             <input
               type="text"
+              autoFocus
+              aria-label="Your question"
               value={input}
               onChange={(e) => setInput(e.target.value)}
-              placeholder="Ask form tips, macros, or technique..."
-              className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-500 placeholder:text-slate-600"
+              placeholder="Ask about squats, push-ups, protein or recovery"
+              className="flex-1 bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white outline-none focus:border-emerald-500 placeholder:text-slate-400"
             />
             <button
               type="submit"
+              aria-label="Send"
               disabled={!input.trim() || loading}
               className="p-2 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold disabled:opacity-40 transition-opacity"
             >

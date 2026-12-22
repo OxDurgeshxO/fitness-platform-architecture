@@ -28,7 +28,7 @@ export function WorkoutHistory({ logs, onClear }: WorkoutHistoryProps) {
         </h3>
         <button
           onClick={onClear}
-          className="text-xs text-slate-500 hover:text-rose-400 flex items-center gap-1 transition-colors"
+          className="text-xs text-slate-400 hover:text-rose-400 flex items-center gap-1 transition-colors"
         >
           <Trash2 className="w-3.5 h-3.5" /> Clear History
         </button>
@@ -77,15 +77,15 @@ export function WorkoutHistory({ logs, onClear }: WorkoutHistoryProps) {
 
             <div className="flex items-center gap-4 text-right">
               <div>
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Volume</span>
+                <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Volume</span>
                 <span className="font-bold text-white font-mono">{log.reps} reps</span>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Energy</span>
+                <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Energy</span>
                 <span className="font-bold text-amber-400 font-mono">{log.estimated_calories_burned} kcal</span>
               </div>
               <div>
-                <span className="text-[10px] text-slate-500 uppercase tracking-wider block">Kinematics</span>
+                <span className="text-[10px] text-slate-400 uppercase tracking-wider block">Kinematics</span>
                 <span className="font-bold text-emerald-400 font-mono">{Math.round(log.form_accuracy * 100)}%</span>
               </div>
               <span className={`px-2 py-0.5 rounded-md font-semibold text-[10px] uppercase tracking-wider ${
