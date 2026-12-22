@@ -10,46 +10,6 @@ updates:
       prefix: "deps"
     labels:
       - "dependencies"
-  - package-ecosystem: "npm"
-    directory: "/src/frontend"
-    schedule:
-      interval: "weekly"
-      day: "sunday"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "deps(frontend)"
-    labels:
-      - "dependencies"
-  - package-ecosystem: "pip"
-    directory: "/apps/api"
-    schedule:
-      interval: "weekly"
-      day: "sunday"
-    open-pull-requests-limit: 5
-    commit-message:
-      prefix: "deps(api)"
-    labels:
-      - "dependencies"
-  - package-ecosystem: "docker"
-    directory: "/apps/api"
-    schedule:
-      interval: "weekly"
-      day: "sunday"
-    open-pull-requests-limit: 3
-    commit-message:
-      prefix: "deps(docker)"
-    labels:
-      - "dependencies"
-  - package-ecosystem: "docker"
-    directory: "/apps/realtime-service"
-    schedule:
-      interval: "weekly"
-      day: "sunday"
-    open-pull-requests-limit: 3
-    commit-message:
-      prefix: "deps(docker)"
-    labels:
-      - "dependencies"
   - package-ecosystem: "github-actions"
     directory: "/"
     schedule:
