@@ -7,5 +7,4 @@ Please do not open a public issue for security problems. Use GitHub's private vu
 ## Secrets
 
 - Never commit real passwords, API keys or tokens. `.env` files stay local.
-- `docker-compose.prod.yml` requires `POSTGRES_PASSWORD` and `REDIS_PASSWORD` to be set and has no fallback values.
 - If a secret was ever committed, rotate it at the provider first, then remove it from the repository.

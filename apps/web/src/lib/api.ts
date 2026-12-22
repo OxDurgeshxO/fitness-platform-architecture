@@ -141,7 +141,7 @@ export interface QuickWorkoutLogResponse {
 
 type float = number;
 
-// Set NEXT_PUBLIC_API_URL to use the API. Without it the app shows sample data and sends no requests.
+// No API exists yet. Set NEXT_PUBLIC_API_URL to connect one. Without it the app shows sample data and sends no requests.
 const apiBaseUrl = () => process.env.NEXT_PUBLIC_API_URL;
 
 // Helper fetch wrapper with safe fallback
@@ -194,7 +194,7 @@ export async function queryCoach(request: { message: string }): Promise<CoachQue
   );
 }
 
-// Same formulas as the API: apps/api/app/services/ecosystem_service.py.
+// Max heart rate: Tanaka formula. Zones: share of heart rate reserve (Karvonen).
 const HEART_RATE_ZONES = [
   { from: 0, name: "Zone 1 (Recovery)", description: "Easy effort. You can talk normally.", effect: "Warm-up and recovery" },
   { from: 0.6, name: "Zone 2 (Endurance)", description: "Steady effort you can hold for a long time.", effect: "Builds basic endurance" },
@@ -305,7 +305,7 @@ export async function fetchLeaderboard(): Promise<LeaderboardEntry[]> {
   );
 }
 
-// Same rules as the API: apps/api/app/schemas/nutrition.py and services/nutrition_service.py.
+// Calorie change per goal, and the lowest daily target the planner will show.
 export const MIN_DAILY_CALORIES = 1200;
 const GOAL_CALORIES: Record<string, number> = {
   hypertrophy: 300,
