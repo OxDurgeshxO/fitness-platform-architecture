@@ -18,7 +18,7 @@ export function CoachChatDrawer() {
   const [messages, setMessages] = useState<Message[]>([
     {
       sender: "coach",
-      text: "Greetings athlete! I am your AI Biomechanical Coach. Ask me about movement form correction, squat depth, macro planning, or recovery protocol.",
+      text: "Hi! This is a demo coach with a few prepared answers about squat form, push-up form, protein and recovery. It cannot give medical advice.",
     },
   ]);
   const messagesEndRef = useRef<HTMLDivElement | null>(null);
@@ -81,7 +81,7 @@ export function CoachChatDrawer() {
         className="fixed bottom-6 right-6 z-50 p-4 rounded-full bg-gradient-to-tr from-emerald-500 to-teal-400 text-slate-950 font-bold shadow-2xl shadow-emerald-500/40 hover:scale-105 transition-transform flex items-center gap-2 group"
       >
         <Bot className="w-6 h-6 text-slate-950" />
-        <span className="hidden md:inline text-xs font-black uppercase tracking-wider pr-1">AI Coach</span>
+        <span className="hidden md:inline text-xs font-black uppercase tracking-wider pr-1">Demo Coach</span>
         <span className="absolute -top-1 -right-1 w-3.5 h-3.5 rounded-full bg-emerald-400 border-2 border-slate-950 animate-ping" />
       </button>
 
@@ -96,12 +96,12 @@ export function CoachChatDrawer() {
               </div>
               <div>
                 <h3 className="font-bold text-sm text-white flex items-center gap-1.5">
-                  Master Coach AI
+                  Coach (Demo)
                   <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/30">
                     v1.0
                   </span>
                 </h3>
-                <span className="text-[11px] text-slate-400">Biomechanical & Nutrition Specialist</span>
+                <span className="text-[11px] text-slate-400">Prepared answers, not a live AI</span>
               </div>
             </div>
 
@@ -168,7 +168,7 @@ export function CoachChatDrawer() {
             {loading && (
               <div className="flex items-center gap-2 text-xs text-slate-500 p-2 font-mono">
                 <Sparkles className="w-3.5 h-3.5 text-emerald-400 animate-spin" />
-                Analyzing biomechanics...
+                Finding an answer...
               </div>
             )}
             <div ref={messagesEndRef} />

@@ -1,3 +1,5 @@
+import { checkSymptoms, preparedAnswer, CoachAnswer } from "./coach";
+
 export interface CoachQueryRequest {
   message: string;
   athlete_context?: Record<string, unknown>;
@@ -173,26 +175,28 @@ async function apiFetch<T>(endpoint: string, options?: RequestInit, fallback?: (
   }
 }
 
+const toCoachResponse = (answer: CoachAnswer): CoachQueryResponse => ({
+  reply: answer.reply,
+  intent: answer.intent,
+  confidence_score: answer.intent === "unknown" ? 0 : 1,
+  actionable_cues: answer.cues,
+  safety_disclaimer: answer.disclaimer,
+  suggested_exercises: [],
+  prompt_version: "prepared-answers",
+});
+
 export async function queryCoach(request: { message: string }): Promise<CoachQueryResponse> {
+  // Warning signs are answered here and never depend on the API.
+  const symptoms = checkSymptoms(request.message);
+  if (symptoms) return toCoachResponse(symptoms);
+
   return apiFetch<CoachQueryResponse>(
     "/api/v1/coach/query",
     {
       method: "POST",
       body: JSON.stringify(request),
     },
-    () => ({
-      reply: `Biomechanical analysis for: "${request.message}". Keep chest upright, brace core, and track knees over second toe. Maintain consistent eccentric tempo.`,
-      intent: "exercise_guidance",
-      confidence_score: 0.94,
-      actionable_cues: [
-        "Maintain neutral lumbar spine",
-        "Control descent speed (~2-3s)",
-        "Drive through mid-foot on ascent",
-      ],
-      safety_disclaimer: "Non-medical movement advice. Stop immediately if experiencing sharp joint pain.",
-      suggested_exercises: ["squat", "romanian_deadlift", "goblet_squat"],
-      prompt_version: "v1.0.0",
-    })
+    () => toCoachResponse(preparedAnswer(request.message))
   );
 }
 
@@ -311,7 +315,27 @@ export async function fetchLeaderboard(): Promise<LeaderboardEntry[]> {
   );
 }
 
+// Same rules as the API: apps/api/app/schemas/nutrition.py and services/nutrition_service.py.
+export const MIN_DAILY_CALORIES = 1200;
+const GOAL_CALORIES: Record<string, number> = {
+  hypertrophy: 300,
+  maintenance: 0,
+  fat_loss: -500,
+  aggressive_cut: -750,
+};
+
+/** Returns a message for the visitor when the values cannot give a sensible plan, otherwise null. */
+export function nutritionInputError(req: NutritionPlanRequest): string | null {
+  if (!(req.weight_kg > 30 && req.weight_kg < 300)) return "Enter a weight between 31 and 299 kg.";
+  if (!(req.height_cm > 100 && req.height_cm < 250)) return "Enter a height between 101 and 249 cm.";
+  if (!(req.age > 14 && req.age < 100)) return "Enter an age between 15 and 99.";
+  return null;
+}
+
 export async function calculateNutritionPlan(req: NutritionPlanRequest): Promise<NutritionPlanResponse> {
+  const inputError = nutritionInputError(req);
+  if (inputError) throw new Error(inputError);
+
   return apiFetch<NutritionPlanResponse>(
     "/api/v1/nutrition/calculate",
     {
@@ -328,10 +352,11 @@ export async function calculateNutritionPlan(req: NutritionPlanRequest): Promise
         extra_active: 1.9,
       };
       const tdee = Math.round(bmr * (activityMultipliers[req.activity_level] || 1.55));
-      const targetCalories = req.goal === "hypertrophy" ? tdee + 300 : req.goal === "fat_loss" ? tdee - 500 : tdee;
+      const targetCalories = Math.max(MIN_DAILY_CALORIES, tdee + (GOAL_CALORIES[req.goal] ?? 0));
       const proteinGrams = Math.round(req.weight_kg * 2.0);
       const fatGrams = Math.round((targetCalories * 0.25) / 9);
-      const carbsGrams = Math.round((targetCalories - (proteinGrams * 4 + fatGrams * 9)) / 4);
+      const carbsGrams = Math.max(50, Math.round((targetCalories - (proteinGrams * 4 + fatGrams * 9)) / 4));
+      const macroCalories = proteinGrams * 4 + carbsGrams * 4 + fatGrams * 9;
 
       return {
         bmr,
@@ -345,9 +370,9 @@ export async function calculateNutritionPlan(req: NutritionPlanRequest): Promise
           protein_calories: proteinGrams * 4,
           carbs_calories: carbsGrams * 4,
           fat_calories: fatGrams * 9,
-          protein_percentage: Math.round(((proteinGrams * 4) / targetCalories) * 100),
-          carbs_percentage: Math.round(((carbsGrams * 4) / targetCalories) * 100),
-          fat_percentage: Math.round(((fatGrams * 9) / targetCalories) * 100),
+          protein_percentage: Math.round(((proteinGrams * 4) / macroCalories) * 100),
+          carbs_percentage: Math.round(((carbsGrams * 4) / macroCalories) * 100),
+          fat_percentage: Math.round(((fatGrams * 9) / macroCalories) * 100),
         },
         meals: [
           {
