@@ -1,4 +1,4 @@
-import { checkSymptoms, preparedAnswer, CoachAnswer } from "./coach";
+import { checkReply, checkSymptoms, preparedAnswer, CoachAnswer } from "./coach";
 
 export interface CoachQueryRequest {
   message: string;
@@ -184,7 +184,7 @@ export async function queryCoach(request: { message: string }): Promise<CoachQue
   const symptoms = checkSymptoms(request.message);
   if (symptoms) return toCoachResponse(symptoms);
 
-  return apiFetch<CoachQueryResponse>(
+  const response = await apiFetch<CoachQueryResponse>(
     "/api/v1/coach/chat",
     {
       method: "POST",
@@ -192,6 +192,8 @@ export async function queryCoach(request: { message: string }): Promise<CoachQue
     },
     () => toCoachResponse(preparedAnswer(request.message))
   );
+  const unsafe = checkReply([response.reply, ...(response.actionable_cues ?? [])].join(". "));
+  return unsafe ? toCoachResponse(unsafe) : response;
 }
 
 // Max heart rate: Tanaka formula. Zones: share of heart rate reserve (Karvonen).

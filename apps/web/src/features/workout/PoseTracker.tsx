@@ -4,6 +4,7 @@ import React, { useState, useRef, useEffect } from "react";
 import { Camera, CameraOff, Play, RotateCcw, Activity, AlertCircle, BookmarkCheck } from "lucide-react";
 import { useWorkoutStore } from "@/stores/workoutStore";
 import { logWorkoutSet, QuickWorkoutLogResponse } from "@/lib/api";
+import { startCamera } from "@/lib/camera";
 import { WorkoutHistory } from "./WorkoutHistory";
 
 export function PoseTracker() {
@@ -14,57 +15,14 @@ export function PoseTracker() {
   const [loggingSet, setLoggingSet] = useState(false);
 
   useEffect(() => {
-    let currentStream: MediaStream | null = null;
-
-    if (isStreaming) {
-      navigator.mediaDevices
-        ?.getUserMedia({ video: { width: 640, height: 480, facingMode: "user" } })
-        .then((stream) => {
-          currentStream = stream;
-          if (videoRef.current) {
-            videoRef.current.srcObject = stream;
-          }
-          setStreamError(null);
-        })
-        .catch((err) => {
-          setStreamError("Camera access denied or unavailable. You can still add demo reps.");
-        });
-    } else {
-      if (videoRef.current && videoRef.current.srcObject) {
-        const stream = videoRef.current.srcObject as MediaStream;
-        stream.getTracks().forEach((track) => track.stop());
-        videoRef.current.srcObject = null;
-      }
-    }
-
-    const handleCommitSet = async () => {
-    if (reps <= 0) return;
-    setLoggingSet(true);
-    try {
-      const recorded = await logWorkoutSet({
-        exercise_type: exercise,
-        reps,
-        form_accuracy: accuracy / 100.0,
-        duration_seconds: Math.max(30, reps * 3),
-        athlete_weight_kg: 75.0,
-      });
-      setSessionLogs((prev) => [recorded, ...prev]);
-      reset();
-      updateTelemetry({
-        feedback: `Recorded ${reps} reps to performance ledger! Ready for next set.`,
-      });
-    } catch (err) {
-      console.error("Failed to commit set:", err);
-    } finally {
-      setLoggingSet(false);
-    }
-  };
-
-  return () => {
-      if (currentStream) {
-        currentStream.getTracks().forEach((track) => track.stop());
-      }
-    };
+    if (!isStreaming) return;
+    return startCamera(
+      (stream) => {
+        if (videoRef.current) videoRef.current.srcObject = stream;
+        setStreamError(null);
+      },
+      () => setStreamError("Camera access denied or unavailable. You can still add demo reps.")
+    );
   }, [isStreaming]);
 
   // Demo only: no pose detection runs in this app yet, so these values are fixed samples.
