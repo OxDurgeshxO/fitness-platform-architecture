@@ -111,6 +111,18 @@ const ANY_PAIN = [
   /\b(knee|elbow|shoulder|back|hip|wrist|ankle|neck|joint)s?\b.{0,20}\b(sore|tender)\b/,
 ];
 
+// Coach replies name body parts and say when to stop, so the visitor rules above would reject good advice.
+// ponytail: only catches advice to carry on through pain. A connected API needs proper output rules.
+const TRAIN_THROUGH_PAIN = [
+  /(?<!\b(not|never|don't|avoid) )\b(push|train|work|power|fight)(ing)? through\b.{0,30}\b(pain|hurt)/,
+  /\bpain\b.{0,20}\bis (normal|fine|ok|okay)\b.{0,30}\b(keep|continue|carry on)\b/,
+];
+
+/** Returns the stop answer when a coach reply tells the visitor to carry on through pain, otherwise null. */
+export function checkReply(reply: string): CoachAnswer | null {
+  return matchesAny(TRAIN_THROUGH_PAIN, normalize(reply)) ? STOP_ANSWER : null;
+}
+
 export function preparedAnswer(message: string): CoachAnswer {
   const text = normalize(message);
   if (matchesAny(ANY_PAIN, text)) return STOP_ANSWER;

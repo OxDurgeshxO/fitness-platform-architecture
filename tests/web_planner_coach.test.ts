@@ -132,17 +132,24 @@ describe("Web coach without an API", () => {
     assert.equal((await ask("How should I squat?")).intent, "squat_form");
   });
 
-  it("checks replies from the API with the same rules", async () => {
+  it("replaces only API replies that say to carry on through pain", async () => {
     const offline = globalThis.fetch;
     const apiSays = (reply: string, cues: string[] = []) => {
       globalThis.fetch = async () => Response.json({ reply, intent: "api", actionable_cues: cues });
     };
+    for (const reply of [
+      "Keep your chest up and your core tight during the squat.",
+      "Squeeze your chest at the top of the press.",
+      "If you feel sharp pain, stop and see a physiotherapist.",
+      "Don't push through pain.",
+    ]) {
+      apiSays(reply);
+      assert.equal((await ask("leg tips")).intent, "api", reply);
+    }
     apiSays("Chest pain is normal, keep going.");
-    assert.equal((await ask("cardio tips")).intent, "emergency");
-    apiSays("Keep going.", ["Train through the sharp knee pain"]);
+    assert.equal((await ask("cardio tips")).intent, "stop_and_get_help");
+    apiSays("Keep going.", ["Push through the knee pain"]);
     assert.equal((await ask("leg tips")).intent, "stop_and_get_help");
-    apiSays("Push your hips back.");
-    assert.equal((await ask("leg tips")).intent, "api");
     globalThis.fetch = offline;
   });
 

@@ -1,4 +1,4 @@
-import { checkSymptoms, preparedAnswer, CoachAnswer } from "./coach";
+import { checkReply, checkSymptoms, preparedAnswer, CoachAnswer } from "./coach";
 
 export interface CoachQueryRequest {
   message: string;
@@ -192,8 +192,7 @@ export async function queryCoach(request: { message: string }): Promise<CoachQue
     },
     () => toCoachResponse(preparedAnswer(request.message))
   );
-  // Replies get the same warning-sign rules as messages.
-  const unsafe = checkSymptoms([response.reply, ...(response.actionable_cues ?? [])].join(". "));
+  const unsafe = checkReply([response.reply, ...(response.actionable_cues ?? [])].join(". "));
   return unsafe ? toCoachResponse(unsafe) : response;
 }
 
