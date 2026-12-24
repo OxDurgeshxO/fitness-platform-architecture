@@ -104,10 +104,15 @@ export function checkSymptoms(message: string): CoachAnswer | null {
   return null;
 }
 
+// Any pain comes before the topics, so a message about a sore knee never gets exercise tips.
+const ANY_PAIN = [
+  /\b(pain\w*|hurt\w*|ach(e|es|ing)|injur\w*|twinge\w*|discomfort)\b/,
+  /\b(sore|tender)\b.{0,20}\b(knee|elbow|shoulder|back|hip|wrist|ankle|neck|joint)s?\b/,
+  /\b(knee|elbow|shoulder|back|hip|wrist|ankle|neck|joint)s?\b.{0,20}\b(sore|tender)\b/,
+];
+
 export function preparedAnswer(message: string): CoachAnswer {
   const text = normalize(message);
-  const topic = TOPICS.find((t) => t.match.test(text));
-  if (topic) return topic.answer;
-  // Pain we have no prepared answer for: never guess.
-  return /\b(pain\w*|hurt\w*|ach(e|es|ing)|injur\w*)\b/.test(text) ? STOP_ANSWER : UNKNOWN_ANSWER;
+  if (matchesAny(ANY_PAIN, text)) return STOP_ANSWER;
+  return TOPICS.find((t) => t.match.test(text))?.answer ?? UNKNOWN_ANSWER;
 }

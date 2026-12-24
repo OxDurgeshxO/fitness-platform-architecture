@@ -69,8 +69,7 @@ export function ExerciseCatalogGrid() {
           return (
             <div
               key={item.id}
-              onClick={() => handleSelect(item)}
-              className={`cursor-pointer group relative p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between ${
+              className={`focus-within:ring-2 focus-within:ring-emerald-400 group relative p-5 rounded-2xl border transition-all duration-200 flex flex-col justify-between ${
                 isSelected
                   ? "bg-slate-900/90 border-emerald-500/80 shadow-lg shadow-emerald-500/10 ring-1 ring-emerald-500/50"
                   : "bg-slate-900/40 border-slate-800/80 hover:border-slate-700 hover:bg-slate-900/70"
@@ -113,14 +112,15 @@ export function ExerciseCatalogGrid() {
                   <Activity className="w-3.5 h-3.5 text-emerald-400" />
                   {item.joint_tracking_landmarks.length} Landmark Vertices
                 </span>
-                {/* The click bubbles to the card, which selects the exercise. */}
+                {/* The button's ::after stretches it over the whole card. */}
                 <button
                   type="button"
                   aria-pressed={isSelected}
                   aria-label={`Track ${item.name}`}
-                  className={`flex items-center gap-0.5 transition-transform group-hover:translate-x-1 ${isSelected ? "text-emerald-400" : "text-slate-400"}`}
+                  onClick={() => handleSelect(item)}
+                  className={`flex items-center gap-0.5 outline-none after:absolute after:inset-0 after:rounded-2xl after:content-[''] ${isSelected ? "text-emerald-400" : "text-slate-400"}`}
                 >
-                  Track Exercise <ChevronRight className="w-3.5 h-3.5" />
+                  Track Exercise <ChevronRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
                 </button>
               </div>
             </div>

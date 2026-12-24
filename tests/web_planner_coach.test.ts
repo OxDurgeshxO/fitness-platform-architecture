@@ -115,13 +115,35 @@ describe("Web coach without an API", () => {
   it("answers each quick prompt with its own topic", async () => {
     const replies = await Promise.all(
       [
-        "Fix knee pain during squats",
         "Optimal daily protein for hypertrophy",
         "Keep elbows tucked during pushups",
         "Recovery protocol for intense DOMS",
       ].map(ask)
     );
-    assert.deepEqual(replies.map((r) => r.intent), ["squat_form", "protein", "pushup_form", "recovery"]);
+    assert.deepEqual(replies.map((r) => r.intent), ["protein", "pushup_form", "recovery"]);
+  });
+
+  it("handles pain before any topic", async () => {
+    for (const m of ["Fix knee pain during squats", "my elbow hurts on push ups", "my knee is sore after squats"]) {
+      const res = await ask(m);
+      assert.equal(res.intent, "stop_and_get_help", m);
+      assert.deepEqual(res.actionable_cues, []);
+    }
+    assert.equal((await ask("How should I squat?")).intent, "squat_form");
+  });
+
+  it("checks replies from the API with the same rules", async () => {
+    const offline = globalThis.fetch;
+    const apiSays = (reply: string, cues: string[] = []) => {
+      globalThis.fetch = async () => Response.json({ reply, intent: "api", actionable_cues: cues });
+    };
+    apiSays("Chest pain is normal, keep going.");
+    assert.equal((await ask("cardio tips")).intent, "emergency");
+    apiSays("Keep going.", ["Train through the sharp knee pain"]);
+    assert.equal((await ask("leg tips")).intent, "stop_and_get_help");
+    apiSays("Push your hips back.");
+    assert.equal((await ask("leg tips")).intent, "api");
+    globalThis.fetch = offline;
   });
 
   it("says so when it has no answer", async () => {
