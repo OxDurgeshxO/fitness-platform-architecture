@@ -11,6 +11,6 @@ permissions:
 
 jobs:
   checks:
-    uses: OxDurgeshxO/.github/.github/workflows/reusable-checks.yml@88d425c2008906d4ac68dcda70bf491a2dbb7afa
+    uses: OxDurgeshxO/.github/.github/workflows/reusable-checks.yml@6db6664b2ce2def41e1a50ac034090dbf889505a
     with:
       stack: none
